@@ -226,7 +226,7 @@ function trick(){const s=S;if(!s||!s.running||s.over)return;if(s.air&&s.sup&&!s.
 /* ---------- drawing ---------- */
 function ell(x,y,rx,ry){cx.beginPath();cx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,7);cx.fill()}
 function shadow(x,y,rx,a){cx.fillStyle='rgba(40,50,55,'+(a||.13)+')';ell(x,y,rx,rx*.33)}
-function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()}
+function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()}
 function tree(x,y,r){
  shadow(x+r*.35,y+2,r*1.1);
  cx.fillStyle=CUD;cx.fillRect(x-2.5,y-r*.5,5,r*.5+2);
