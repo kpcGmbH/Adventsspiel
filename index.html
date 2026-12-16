@@ -395,8 +395,8 @@ function step(dt){
  for(const o of s.objs){
   if(o.z<pz-8){o.dead=1;continue}
   const dx=o.x-s.px,cross=o.z<=pz&&o.z>pz0;
-  if(o.k==='p'){if(!o.got&&Math.abs(o.z-pz)<.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
-  else if(o.k==='t'||o.k==='s'){if(!s.air&&o.z>pz-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
+  if(o.k==='p'){if(!o.got&&o.z>pz0-.9&&o.z<pz+.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
+  else if(o.k==='t'||o.k==='s'){if(!s.air&&o.z>pz0-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
   else if(o.k==='j'||o.k==='S'){if(!o.used&&!s.air&&cross&&Math.abs(dx)<o.w){o.used=1;s.sup=o.k==='S';s.airS=pz;s.airE=pz+(s.sup?40:24);s.air=.001;s.trick=0;s.tricked=false;sfx('jump')}}
   else if(o.k==='g'){if(!o.done&&cross){o.done=1;if(o.n===1)s.streak=0;
    if(Math.abs(dx)<o.w){s.streak=Math.min(12,s.streak+1);const b=s.streak*100;s.pts+=b;s.best=Math.max(s.best,s.streak);o.ok=1;fx('Tor '+s.streak+'  +'+b);sfx('gate')}
