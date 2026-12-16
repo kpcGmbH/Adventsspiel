@@ -121,10 +121,31 @@ tr.me td{color:#fff;background:#895612}
 </section>
 
 <style>
+.ds{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) clamp(32px,5vw,64px)}
+.ds details{max-width:760px;border-top:1px solid var(--cu);padding-top:14px}
+.ds summary{cursor:pointer;font-size:22px;min-height:44px;display:flex;align-items:center}
+.ds h3{font-weight:300;font-size:18px;color:#fff;margin:20px 0 4px}
+.ds p{color:var(--sub);margin:0 0 8px;font-size:16px}
+.ds a{color:var(--ink);text-decoration-color:var(--cu);text-underline-offset:3px}
+</style>
+<section class="ds" id="datenschutz"><details id="dsd">
+<summary>Datenschutzhinweis zum Spiel</summary>
+<h3>Verantwortlicher</h3>
+<p>kpc GmbH, Haimbacher Straße 27, 36041 Fulda, Telefon 0661/9 41 62-0. Weitere Kontaktmöglichkeiten, auch zum Datenschutz, finden Sie in unserer <a href="https://www.kpc-project.com/datenschutz/">Datenschutzerklärung</a>.</p>
+<h3>Hosting über GitHub Pages</h3>
+<p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA, ein Unternehmen der Microsoft Corporation). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit sowie Angaben zum Browser. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung des Spiels. Dabei können Daten in die USA übermittelt werden. GitHub stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework. Einzelheiten: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h3>Was das Spiel selbst speichert</h3>
+<p>Das Spiel setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und lädt keine Inhalte von anderen Servern. Wenn Sie sich in die Bestenliste eintragen, werden der eingegebene Name und Ihre Punkte ausschließlich im lokalen Speicher Ihres Browsers abgelegt. Diese Daten werden weder an uns noch an Dritte übertragen. Die Speicherung erfolgt nur auf Ihren Wunsch und ist für diese Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können die Einträge jederzeit über „Liste zurücksetzen“ oder durch Löschen der Browserdaten entfernen.</p>
+<h3>Ihre Rechte</h3>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, etwa beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
+<p>Stand: Dezember 2026</p>
+</details></section>
+
+<style>
 footer{border-top:1px solid var(--cu);padding:16px clamp(16px,4vw,48px) 22px;color:var(--sub);font-size:14px;text-align:center}
 footer p{margin:2px 0}footer a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--cu);display:inline-block;padding:8px 2px}footer .c{font-size:13px;color:var(--gr)}
 </style>
-<footer><p>kpc GmbH · Haimbacher Straße 27 · D-36041 Fulda · Fon: 0661/9 41 62-0 · Fax: 0661/9 41 62-11</p><p><a href="https://www.kpc-project.com/impressum/">Impressum</a> · <a href="https://www.kpc-project.com/datenschutz/">Datenschutz</a> · <a href="https://www.kpc-project.com/">kpc-project.com</a></p><p class="c">we think, we create, we love kitchens.</p></footer>
+<footer><p>kpc GmbH · Haimbacher Straße 27 · D-36041 Fulda · Fon: 0661/9 41 62-0 · Fax: 0661/9 41 62-11</p><p><a href="https://www.kpc-project.com/impressum/">Impressum</a> · <a href="#datenschutz" id="dsl">Datenschutz</a> · <a href="https://www.kpc-project.com/">kpc-project.com</a></p><p class="c">we think, we create, we love kitchens.</p></footer>
 
 <script>
 {
@@ -401,6 +422,7 @@ function music(play){clearTimeout(mTimer);if(mg){try{mg.gain.setTargetAtTime(0,A
 $('snd').onclick=()=>{on=!on;try{if(on&&!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state==='suspended')AC.resume()}catch(e){on=false}
  $('snd').textContent=on?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',on);music(on&&S.running&&!S.over)};
 
+$('dsl').addEventListener('click',()=>{$('dsd').open=true});if(location.hash==='#datenschutz')$('dsd').open=true;
 S=newState();fill();render();
 document.fonts&&document.fonts.load('300 20px RCL');
 requestAnimationFrame(loop);
