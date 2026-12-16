@@ -95,7 +95,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
    <h2>Fahrt beendet</h2>
    <div class="big" id="oScore">0</div>
    <div class="stats"><span><b id="oM">0</b>Meter</span><span><b id="oPots">0</b>Töpfe</span><span><b id="oGate">0</b>beste Serie</span><span><b id="oTrick">0</b>Super-Tricks</span></div>
-   <form id="fName"><input id="iName" maxlength="20" placeholder="Dein Name" autocomplete="nickname" aria-label="Name für die Bestenliste"><button class="btn" id="bSave">Eintragen</button></form>
+   <form id="fName"><input id="iName" maxlength="30" placeholder="Dein Name" autocomplete="nickname" aria-label="Name für die Bestenliste"><button class="btn" id="bSave">Eintragen</button></form>
    <p id="saved" class="hide"></p>
    <button class="btn o" id="again">Nochmal fahren</button>
   </div></div>
@@ -136,9 +136,9 @@ tr.me td{color:#fff;background:#895612}
 </style>
 <section class="list" id="liste">
  <h2>Bestenliste</h2>
- <p class="note">Die Bestenliste wird nur in diesem Browser gespeichert.</p>
+ <p class="note" id="note"></p>
  <table><thead><tr><th>Platz</th><th>Name</th><th class="n">Punkte</th><th class="n">Datum</th></tr></thead><tbody id="tb"></tbody></table>
- <button class="btn o" id="clr">Liste zurücksetzen</button>
+ <button class="btn o hide" id="clr">Meinen Eintrag löschen</button>
 </section>
 
 <style>
@@ -157,10 +157,12 @@ footer a{display:inline-block;padding:8px 2px}
 <p>kpc GmbH, Haimbacher Straße 27, 36041 Fulda, Telefon 0661/9 41 62-0. Weitere Kontaktmöglichkeiten, auch zum Datenschutz, finden Sie in unserer <a href="https://www.kpc-project.com/datenschutz/">Datenschutzerklärung</a>.</p>
 <h3>Anmeldung mit dem kpc-Microsoft-Konto</h3>
 <p>Das Spiel ist nur für Beschäftigte der kpc GmbH zugänglich. Die Anmeldung erfolgt über Microsoft Entra ID im Rahmen unseres Microsoft-365-Vertrags. Das Spiel erhält dabei nur Ihren Namen und Ihre Konto-Kennung, um den Zugang zu prüfen. Der Anmeldestatus wird im lokalen Speicher Ihres Browsers gehalten, bis Sie sich abmelden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, das Spiel auf Beschäftigte zu beschränken.</p>
+<h3>Gemeinsame Bestenliste</h3>
+<p>Wenn Sie nach einer Fahrt auf „Eintragen“ klicken, speichern wir den von Ihnen gewählten Anzeigenamen, Ihre Punktzahl, die gefahrenen Meter, gesammelte Töpfe, Slalom-Serie, Super-Tricks und das Datum in einer SharePoint-Liste im Microsoft 365 der kpc GmbH. Pro Person wird nur der beste Punktestand geführt. Die Liste ist für alle Beschäftigten der kpc GmbH sichtbar; ändern oder löschen können Sie nur Ihren eigenen Eintrag, jederzeit über „Meinen Eintrag löschen“. Die Teilnahme ist freiwillig. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch das Eintragen); Sie können sie jederzeit durch Löschen Ihres Eintrags widerrufen. Die Liste wird nach Ende der Adventsaktion gelöscht.</p>
 <h3>Hosting über GitHub Pages</h3>
 <p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA, ein Unternehmen der Microsoft Corporation). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit sowie Angaben zum Browser. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung des Spiels. Dabei können Daten in die USA übermittelt werden. GitHub stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework. Einzelheiten: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <h3>Was das Spiel selbst speichert</h3>
-<p>Das Spiel setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und lädt außer der Microsoft-Anmeldung keine Inhalte von anderen Servern. Wenn Sie sich in die Bestenliste eintragen, werden der eingegebene Name und Ihre Punkte ausschließlich im lokalen Speicher Ihres Browsers abgelegt. Diese Daten werden weder an uns noch an Dritte übertragen. Die Speicherung erfolgt nur auf Ihren Wunsch und ist für diese Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können die Einträge jederzeit über „Liste zurücksetzen“ oder durch Löschen der Browserdaten entfernen.</p>
+<p>Das Spiel setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und lädt außer der Microsoft-Anmeldung keine Inhalte von anderen Servern. Im lokalen Speicher Ihres Browsers merkt sich das Spiel nur Ihren zuletzt verwendeten Anzeigenamen und ob der Ton an- oder ausgeschaltet ist. Das dient allein der von Ihnen genutzten Funktion (§ 25 Abs. 2 Nr. 2 TDDDG) und lässt sich durch Löschen der Browserdaten entfernen.</p>
 <h3>Ihre Rechte</h3>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, etwa beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
 <p>Stand: Dezember 2026</p>
@@ -239,7 +241,8 @@ class En{constructor(e,t,r,n,o,i,a,s){this.canonicalAuthority=e,this._canonicalA
 {
 const CLIENT='c7830713-d109-4900-b94d-361ab9fd7cfa',TENANT='cba1b1fc-4a80-4da1-a7f1-e3e4614056eb',REDIR='https://kpcgmbh.github.io/Adventsspiel/';
 const g=document.getElementById('gmsg'),btn=document.getElementById('login');let pca=null;
-function unlock(acc){document.body.classList.remove('locked');window.dispatchEvent(new Event('resize'));window.KPC_USER=acc.name||'';const i=document.getElementById('iName');try{if(i&&!localStorage.getItem('kpc-advent-name'))localStorage.setItem('kpc-advent-name',(acc.name||'').split(' ')[0])}catch(e){}}
+function nick(n){n=(n||'').trim();if(!n)return '';let f,l;if(n.includes(',')){[l,f]=n.split(',').map(x=>x.trim())}else{const p=n.split(/\s+/);f=p[0];l=p.length>1?p[p.length-1]:''}f=f.charAt(0).toUpperCase()+f.slice(1).toLowerCase();return l?f+' '+l.charAt(0).toUpperCase()+'.':f}
+function unlock(acc){document.body.classList.remove('locked');window.KPC_AUTH={pca};window.dispatchEvent(new Event('resize'));window.KPC_USER=acc.name||'';try{if(!localStorage.getItem('kpc-advent-name'))localStorage.setItem('kpc-advent-name',nick(acc.name))}catch(e){}window.dispatchEvent(new Event('kpc-auth'))}
 function gate(msg){g.textContent=msg||'';btn.disabled=false}
 (async()=>{btn.disabled=true;
  try{if(!window.msal)throw 0;
@@ -248,7 +251,7 @@ function gate(msg){g.textContent=msg||'';btn.disabled=false}
   const acc=(r&&r.account)||pca.getAllAccounts().find(a=>a.tenantId===TENANT);
   if(acc&&acc.tenantId===TENANT){pca.setActiveAccount(acc);unlock(acc)}else gate('')}
  catch(e){gate('Die Anmeldung ist gerade nicht möglich. Bitte später erneut versuchen.')}})();
-btn.onclick=()=>{if(!pca)return;btn.disabled=true;g.textContent='Weiterleitung zu Microsoft …';pca.loginRedirect({scopes:['openid','profile'],prompt:'select_account'}).catch(()=>gate('Anmeldung abgebrochen. Bitte erneut versuchen.'))};
+btn.onclick=()=>{if(!pca)return;btn.disabled=true;g.textContent='Weiterleitung zu Microsoft …';pca.loginRedirect({scopes:['User.Read','Sites.Selected'],prompt:'select_account'}).catch(()=>gate('Anmeldung abgebrochen. Bitte erneut versuchen.'))};
 document.getElementById('logout').onclick=e=>{e.preventDefault();if(pca)pca.logoutRedirect({account:pca.getActiveAccount()})};
 }
 </script>
@@ -519,9 +522,9 @@ function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
  requestAnimationFrame(loop)}
 
 /* ---------- flow ---------- */
-function start(){S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
+function start(){ensureAC();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
 function showOver(){overShown=true;music(false);const s=S;$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
- $('fName').classList.remove('hide');$('saved').classList.add('hide');$('bSave').disabled=false;$('ovOver').classList.remove('hide');
+ $('fName').classList.remove('hide');$('saved').classList.add('hide');$('bSave').disabled=false;$('bSave').textContent='Eintragen';$('ovOver').classList.remove('hide');
  try{$('iName').value=localStorage.getItem('kpc-advent-name')||''}catch(e){}}
 function setPause(p){if(!S.running||S.over)return;paused=p;$('ovPause').classList.toggle('hide',!p);music(!p)}
 $('go1').onclick=()=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});start()};
@@ -531,20 +534,52 @@ if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))$('fs').class
 $('fs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else (wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap)}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.running&&!S.over)setPause(true)});
 
-/* ---------- leaderboard (local) ---------- */
-const KEY='kpc-advent-scores';let lastId=null;
-function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+/* ---------- Bestenliste: SharePoint-Liste in kpc-Microsoft-365 ---------- */
+const SP_SITE='kpcfulda.sharepoint.com,87377c5a-02fd-4563-aa76-80c2a766a8a9,adad1555-ac2b-454d-a5fe-f6c104349748',SP_LIST='13205c95-ca33-4cfa-8efb-7672a2f87326',GS=['User.Read','Sites.Selected'];
+const GBASE='https://graph.microsoft.com/v1.0/sites/'+SP_SITE+'/lists/'+SP_LIST;
+let rows=[],myItem=null,lbState='loading',delArm=0;
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function today(){const n=new Date();return String(n.getDate()).padStart(2,'0')+'.'+String(n.getMonth()+1).padStart(2,'0')+'.'+n.getFullYear()}
-function render(){const L=loadLocal().sort((a,b)=>b.s-a.s).slice(0,20);
- $('tb').innerHTML=L.length?L.map((e,i)=>'<tr'+(e.id===lastId?' class="me"':'')+'><td>'+(i+1)+'.</td><td>'+esc(e.n||'Anonym')+'</td><td class="n">'+nf.format(Number(e.s)||0)+'</td><td class="n">'+esc(e.d||'')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">Noch keine Einträge – sei der Erste.</td></tr>'}
-$('fName').addEventListener('submit',e=>{e.preventDefault();const n=$('iName').value.trim().slice(0,20)||'Anonym',s=Math.floor(S.pts);
+function authPca(){return window.KPC_AUTH&&window.KPC_AUTH.pca}
+function myOid(){const p=authPca(),a=p&&p.getActiveAccount();return a?((a.idTokenClaims&&a.idTokenClaims.oid)||a.localAccountId):''}
+async function token(){const p=authPca();if(!p)throw new Error('auth');const account=p.getActiveAccount();
+ try{return (await p.acquireTokenSilent({scopes:GS,account})).accessToken}
+ catch(e){if(window.msal&&e instanceof msal.InteractionRequiredAuthError){await p.acquireTokenRedirect({scopes:GS,account})}throw e}}
+async function gfetch(path,opt){const tk=await token();opt=opt||{};
+ const r=await fetch(path.startsWith('http')?path:GBASE+path,Object.assign({},opt,{headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'}}));
+ if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()}
+async function loadList(){if(!rows.length){lbState='loading';render()}
+ try{let d=await gfetch('/items?$expand=fields($select=Title,Punkte,Datum)&$top=500'),all=d.value||[];
+  while(d['@odata.nextLink']){d=await gfetch(d['@odata.nextLink']);all=all.concat(d.value||[])}
+  const me=myOid();
+  rows=all.map(it=>({id:it.id,me:!!me&&((it.createdBy&&it.createdBy.user&&it.createdBy.user.id)===me),n:(it.fields&&it.fields.Title)||'Anonym',s:Number(it.fields&&it.fields.Punkte)||0,d:(it.fields&&it.fields.Datum)||''})).sort((a,b)=>b.s-a.s);
+  myItem=rows.find(r=>r.me)||null;lbState='ok'}
+ catch(e){lbState='err'}
+ render()}
+function row(e,i){return '<tr'+(e.me?' class="me"':'')+'><td>'+(i+1)+'.</td><td>'+esc(e.n)+'</td><td class="n">'+nf.format(e.s)+'</td><td class="n">'+esc(e.d)+'</td></tr>'}
+function render(){
+ const top=rows.slice(0,20);let h=top.map(row).join('');
+ const mi=rows.findIndex(r=>r.me);if(mi>=20)h+='<tr><td colspan="4" class="empty">…</td></tr>'+row(rows[mi],mi);
+ $('tb').innerHTML=h||'<tr><td colspan="4" class="empty">'+(lbState==='loading'?'Bestenliste wird geladen …':lbState==='err'?'Die Bestenliste ist gerade nicht erreichbar.':'Noch keine Einträge – sei der Erste.')+'</td></tr>';
+ $('note').textContent=lbState==='err'&&rows.length?'Die Bestenliste konnte nicht aktualisiert werden.':'Gewertet wird dein bester Punktestand. Die Liste sehen alle kpc-Kolleginnen und -Kollegen.';
+ $('clr').classList.toggle('hide',!myItem)}
+function msg(t){$('fName').classList.add('hide');$('saved').textContent=t;$('saved').classList.remove('hide')}
+$('fName').addEventListener('submit',async e=>{e.preventDefault();
+ const n=($('iName').value.trim()||'Anonym').slice(0,30),s=Math.floor(S.pts);
  try{localStorage.setItem('kpc-advent-name',n)}catch(e){}
- lastId=Date.now()+''+Math.random();const L=loadLocal();L.push({id:lastId,n,s,d:today()});L.sort((a,b)=>b.s-a.s);
- try{localStorage.setItem(KEY,JSON.stringify(L.slice(0,50)))}catch(e){}
- $('fName').classList.add('hide');$('saved').textContent='Eingetragen – Platz '+(L.findIndex(x=>x.id===lastId)+1)+'.';$('saved').classList.remove('hide');render()});
-let clrArm=0;$('clr').onclick=()=>{if(!clrArm){clrArm=1;$('clr').textContent='Wirklich zurücksetzen?';setTimeout(()=>{clrArm=0;$('clr').textContent='Liste zurücksetzen'},3000);return}
- clrArm=0;$('clr').textContent='Liste zurücksetzen';try{localStorage.removeItem(KEY)}catch(e){}render()};
+ $('bSave').disabled=true;$('bSave').textContent='Speichert …';
+ try{await loadList();if(lbState!=='ok')throw 0;
+  const f={Title:n,Punkte:s,Meter:Math.floor(S.pz),Toepfe:S.pots,Serie:S.best,Tricks:S.tricks,Datum:today()};
+  let t;
+  if(myItem&&myItem.s>=s){if(myItem.n!==n)await gfetch('/items/'+myItem.id+'/fields',{method:'PATCH',body:JSON.stringify({Title:n})});t='Dein Bestwert bleibt '+nf.format(myItem.s)+' Punkte.'}
+  else if(myItem){await gfetch('/items/'+myItem.id+'/fields',{method:'PATCH',body:JSON.stringify(f)});t='Neuer Bestwert!'}
+  else{await gfetch('/items',{method:'POST',body:JSON.stringify({fields:f})});t='Eingetragen!'}
+  await loadList();const r=rows.findIndex(x=>x.me)+1;msg(t+(r?' Du bist auf Platz '+r+'.':''))}
+ catch(err){msg('Eintragen ist gerade nicht möglich. Bitte später erneut versuchen.')}
+ $('bSave').disabled=false;$('bSave').textContent='Eintragen'});
+$('clr').onclick=async()=>{if(!myItem)return;if(!delArm){delArm=1;$('clr').textContent='Wirklich löschen?';setTimeout(()=>{delArm=0;$('clr').textContent='Meinen Eintrag löschen'},3000);return}
+ delArm=0;$('clr').textContent='Meinen Eintrag löschen';try{await gfetch('/items/'+myItem.id,{method:'DELETE'})}catch(e){}loadList()};
+window.addEventListener('kpc-auth',()=>loadList());if(authPca())loadList();
 
 /* ---------- input ---------- */
 const startVisible=()=>!$('ovStart').classList.contains('hide');
@@ -560,25 +595,50 @@ cv.addEventListener('pointerdown',e=>{if(!S.running||S.over||paused)return;e.pre
 function hold(id,k){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(startVisible())start();tch[k]=1});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>tch[k]=0));b.addEventListener('contextmenu',e=>e.preventDefault())}
 hold('bL','l');hold('bR','r');$('bT').addEventListener('pointerdown',e=>{e.preventDefault();trick()});
 
-/* ---------- sound ---------- */
-let AC=null,on=false,mg=null,mTimer=0;
-function tone(f,t0,dur,type,vol,dest,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(dest||AC.destination);o.start(t0);o.stop(t0+dur+.05)}
-function sfx(k){if(!on||!AC)return;const t=AC.currentTime;
- if(k==='pot'){tone(988,t,.09,'square',.05);tone(1319,t+.07,.14,'square',.05)}
- else if(k==='gate'){tone(784,t,.08,'triangle',.08);tone(1047,t+.06,.12,'triangle',.08)}
- else if(k==='miss'){tone(330,t,.2,'triangle',.07,null,220)}
- else if(k==='jump'){tone(300,t,.3,'sine',.08,null,700)}
- else if(k==='land'){tone(160,t,.12,'sine',.08,null,90)}
- else if(k==='trick'){[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.07,.16,'square',.045))}
- else if(k==='crash'){tone(200,t,.5,'sawtooth',.08,null,50);tone(120,t+.05,.4,'square',.05,null,40)}}
-const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
-const SONG='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ').map(s=>[N[s[0]],parseFloat(s.slice(1))]);
-function music(play){clearTimeout(mTimer);if(mg){try{mg.gain.setTargetAtTime(0,AC.currentTime,.05)}catch(e){}mg=null}
- if(!play||!on||!AC)return;mg=AC.createGain();mg.gain.value=1;mg.connect(AC.destination);const g=mg;
- const q=.24;let t=AC.currentTime+.1,tot=0;for(const[f,b]of SONG){tone(f,t,b*q*.9,'triangle',.035,g);tone(f/4,t,b*q*.6,'sine',.03,g);t+=b*q;tot+=b*q}
- mTimer=setTimeout(()=>{if(mg===g&&S.running&&!S.over&&!paused)music(true)},(tot+.5)*1000)}
-$('snd').onclick=()=>{on=!on;try{if(on&&!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state==='suspended')AC.resume()}catch(e){on=false}
- $('sndW').setAttribute('d',on?'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11':'M17 9l5 6m0-6-5 6');$('snd').setAttribute('aria-pressed',on);$('snd').setAttribute('aria-label',on?'Ton ausschalten':'Ton einschalten');music(on&&S.running&&!S.over&&!paused)};
+/* ---------- sound: kleines Arrangement (Jingle Bells, gemeinfrei) ---------- */
+let AC=null,on=true,master=null,musBus=null,sfxBus=null,rev=null,noiseBuf=null,mBus=null,mTimer=0,loopN=0;
+function ensureAC(){if(!on)return;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();setupAudio()}if(AC.state==='suspended')AC.resume()}catch(e){AC=null}}
+function setupAudio(){
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.connect(AC.destination);
+ master=AC.createGain();master.gain.value=.9;master.connect(comp);
+ const len=AC.sampleRate*2.2,ir=AC.createBuffer(2,len,AC.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+ rev=AC.createConvolver();rev.buffer=ir;const wet=AC.createGain();wet.gain.value=.28;rev.connect(wet).connect(master);
+ musBus=AC.createGain();musBus.gain.value=.55;musBus.connect(master);musBus.connect(rev);
+ sfxBus=AC.createGain();sfxBus.gain.value=.8;sfxBus.connect(master);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+}
+function osc(dest,type,f,t0,dur,vol,att,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+(att||.005));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(dest);o.start(t0);o.stop(t0+dur+.05)}
+function bell(dest,f,t0,dur,vol){osc(dest,'sine',f,t0,dur,vol,.004);osc(dest,'sine',f*2,t0,dur*.5,vol*.35,.003);osc(dest,'sine',f*3.01,t0,dur*.25,vol*.12,.002);osc(dest,'triangle',f,t0,dur*.6,vol*.25,.01)}
+function jingle(dest,t0,vol){const s=AC.createBufferSource();s.buffer=noiseBuf;s.playbackRate.value=1+Math.random()*.2;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;const bp=AC.createBiquadFilter();bp.type='peaking';bp.frequency.value=9500;bp.gain.value=8;
+ const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+.16);s.connect(hp).connect(bp).connect(g).connect(dest);s.start(t0,Math.random()*.3);s.stop(t0+.2)}
+function sfx(k){if(!on||!AC)return;const t=AC.currentTime,d=sfxBus;
+ if(k==='pot'){bell(d,1318.5,t,.35,.12);bell(d,1975.5,t+.07,.45,.1)}
+ else if(k==='gate'){bell(d,1046.5,t,.3,.11);bell(d,1568,t+.06,.4,.1)}
+ else if(k==='miss'){osc(d,'triangle',392,t,.25,.09,.01,262)}
+ else if(k==='jump'){osc(d,'sine',330,t,.32,.1,.01,880);jingle(d,t,.25)}
+ else if(k==='land'){osc(d,'sine',140,t,.15,.12,.005,80)}
+ else if(k==='trick'){[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(d,f,t+i*.07,.5,.09));for(let i=0;i<6;i++)jingle(d,t+i*.05,.3)}
+ else if(k==='crash'){const s=AC.createBufferSource();s.buffer=noiseBuf;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(1800,t);lp.frequency.exponentialRampToValueAtTime(200,t+.45);const g=AC.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);s.connect(lp).connect(g).connect(d);s.start(t);s.stop(t+.5);osc(d,'sine',180,t,.4,.15,.005,60)}}
+const NT=n=>440*Math.pow(2,(n-69)/12);
+const MEL='64 1,64 1,64 2,64 1,64 1,64 2,64 1,67 1,60 1.5,62 .5,64 4,65 1,65 1,65 1.5,65 .5,65 1,64 1,64 1,64 .5,64 .5,64 1,62 1,62 1,64 1,62 2,67 2,64 1,64 1,64 2,64 1,64 1,64 2,64 1,67 1,60 1.5,62 .5,64 4,65 1,65 1,65 1.5,65 .5,65 1,64 1,64 1,64 .5,64 .5,67 1,67 1,65 1,62 1,60 4'.split(',').map(s=>s.split(' ').map(Number));
+const CH={C:[48,[60,64,67]],F:[53,[60,65,69]],D7:[50,[60,62,66]],G7:[43,[59,62,65]],C7:[48,[58,64,67]]};
+const BARS='C C C C F C D7 G7 C C C C7 F C G7 C'.split(' ');
+function music(play){clearTimeout(mTimer);if(mBus){const b=mBus;try{b.gain.setTargetAtTime(0,AC.currentTime,.08);setTimeout(()=>{try{b.disconnect()}catch(e){}},600)}catch(e){}mBus=null}
+ if(!play||!on||!AC)return;mBus=AC.createGain();mBus.gain.value=1;mBus.connect(musBus);scheduleLoop(AC.currentTime+.12,mBus)}
+function scheduleLoop(t0,bus){const q=.23;let t=t0;const oct=loopN%2?12:0;loopN++;
+ for(const[n,b]of MEL){bell(bus,NT(n+12+oct*0),t,Math.max(.35,b*q*1.6),.13);t+=b*q}
+ BARS.forEach((c,i)=>{const bt=t0+i*4*q,[root,tri]=CH[c];
+  osc(bus,'triangle',NT(root-12),bt,q*1.6,.16,.01);osc(bus,'triangle',NT(root-5),bt+2*q,q*1.6,.13,.01);
+  for(const k of[1,3])for(const n of tri)osc(bus,'triangle',NT(n),bt+k*q,q*.7,.028,.008);
+  if(oct)for(const n of tri)osc(bus,'sine',NT(n+12),bt,4*q*.95,.012,.4);
+  for(let e=0;e<8;e++)jingle(bus,bt+e*q/2,e%2?.05:.11)});
+ const dur=BARS.length*4*q;mTimer=setTimeout(()=>{if(mBus===bus&&S.running&&!S.over&&!paused)scheduleLoop(t0+dur,bus)},(t0+dur-AC.currentTime-1.2)*1000)}
+function sndIcon(){$('sndW').setAttribute('d',on?'M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11':'M17 9l5 6m0-6-5 6');$('snd').setAttribute('aria-pressed',on);$('snd').setAttribute('aria-label',on?'Ton ausschalten':'Ton einschalten')}
+$('snd').onclick=()=>{on=!on;try{localStorage.setItem('kpc-advent-sound',on?'1':'0')}catch(e){}if(on)ensureAC();if(master)master.gain.setTargetAtTime(on?.9:0,AC.currentTime,.05);sndIcon();music(on&&S.running&&!S.over&&!paused)};
+try{if(localStorage.getItem('kpc-advent-sound')==='0')on=false}catch(e){}
+sndIcon();
 
 $('dsl').addEventListener('click',()=>{$('dsd').open=true});if(location.hash==='#datenschutz')$('dsd').open=true;
 S=newState();fill();render();
