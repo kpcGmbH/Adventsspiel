@@ -242,7 +242,7 @@ class En{constructor(e,t,r,n,o,i,a,s){this.canonicalAuthority=e,this._canonicalA
 const CLIENT='c7830713-d109-4900-b94d-361ab9fd7cfa',TENANT='cba1b1fc-4a80-4da1-a7f1-e3e4614056eb',REDIR='https://kpcgmbh.github.io/Adventsspiel/';
 const g=document.getElementById('gmsg'),btn=document.getElementById('login');let pca=null;
 function nick(n){n=(n||'').trim();if(!n)return '';let f,l;if(n.includes(',')){[l,f]=n.split(',').map(x=>x.trim())}else{const p=n.split(/\s+/);f=p[0];l=p.length>1?p[p.length-1]:''}f=f.charAt(0).toUpperCase()+f.slice(1).toLowerCase();return l?f+' '+l.charAt(0).toUpperCase()+'.':f}
-function unlock(acc){document.body.classList.remove('locked');window.KPC_AUTH={pca};window.dispatchEvent(new Event('resize'));window.KPC_USER=acc.name||'';try{if(!localStorage.getItem('kpc-advent-name'))localStorage.setItem('kpc-advent-name',nick(acc.name))}catch(e){}window.dispatchEvent(new Event('kpc-auth'))}
+function unlock(acc){document.body.classList.remove('locked');window.KPC_AUTH={pca};window.dispatchEvent(new Event('resize'));window.KPC_USER=acc.name||'';try{if(!localStorage.getItem('kpc-advent-nick'))localStorage.setItem('kpc-advent-nick',nick(acc.name))}catch(e){}window.dispatchEvent(new Event('kpc-auth'))}
 function gate(msg){g.textContent=msg||'';btn.disabled=false}
 (async()=>{btn.disabled=true;
  try{if(!window.msal)throw 0;
@@ -525,7 +525,7 @@ function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
 function start(){ensureAC();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
 function showOver(){overShown=true;music(false);const s=S;$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
  $('fName').classList.remove('hide');$('saved').classList.add('hide');$('bSave').disabled=false;$('bSave').textContent='Eintragen';$('ovOver').classList.remove('hide');
- try{$('iName').value=localStorage.getItem('kpc-advent-name')||''}catch(e){}}
+ try{$('iName').value=localStorage.getItem('kpc-advent-nick')||''}catch(e){}}
 function setPause(p){if(!S.running||S.over)return;paused=p;$('ovPause').classList.toggle('hide',!p);music(!p)}
 $('go1').onclick=()=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});start()};
 $('go2').onclick=start;$('again').onclick=start;$('resume').onclick=()=>setPause(false);$('pz').onclick=()=>setPause(!paused);
@@ -566,7 +566,7 @@ function render(){
 function msg(t){$('fName').classList.add('hide');$('saved').textContent=t;$('saved').classList.remove('hide')}
 $('fName').addEventListener('submit',async e=>{e.preventDefault();
  const n=($('iName').value.trim()||'Anonym').slice(0,30),s=Math.floor(S.pts);
- try{localStorage.setItem('kpc-advent-name',n)}catch(e){}
+ try{localStorage.setItem('kpc-advent-nick',n)}catch(e){}
  $('bSave').disabled=true;$('bSave').textContent='Speichert …';
  try{await loadList();if(lbState!=='ok')throw 0;
   const f={Title:n,Punkte:s,Meter:Math.floor(S.pz),Toepfe:S.pots,Serie:S.best,Tricks:S.tricks,Datum:today()};
