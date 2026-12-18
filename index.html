@@ -95,7 +95,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
    <h2>Fahrt beendet</h2>
    <div class="big" id="oScore">0</div>
    <div class="stats"><span><b id="oM">0</b>Meter</span><span><b id="oPots">0</b>Töpfe</span><span><b id="oGate">0</b>beste Serie</span><span><b id="oTrick">0</b>Super-Tricks</span></div>
-   <form id="fName"><input id="iName" maxlength="30" placeholder="Dein Name" autocomplete="nickname" aria-label="Name für die Bestenliste"><button class="btn" id="bSave">Eintragen</button></form>
+   <form id="fName"><button class="btn" id="bSave" style="flex:1">In Bestenliste eintragen</button></form><p id="asName" style="margin:-4px 0 12px;font-size:14px;color:var(--sub)"></p>
    <p id="saved" class="hide"></p>
    <button class="btn o" id="again">Nochmal fahren</button>
   </div></div>
@@ -138,7 +138,7 @@ tr.me td{color:#fff;background:#895612}
  <h2>Bestenliste</h2>
  <p class="note" id="note"></p>
  <table><thead><tr><th>Platz</th><th>Name</th><th class="n">Punkte</th><th class="n">Datum</th></tr></thead><tbody id="tb"></tbody></table>
- <button class="btn o hide" id="clr">Meinen Eintrag löschen</button>
+ 
 </section>
 
 <style>
@@ -158,11 +158,11 @@ footer a{display:inline-block;padding:8px 2px}
 <h3>Anmeldung mit dem kpc-Microsoft-Konto</h3>
 <p>Das Spiel ist nur für Beschäftigte der kpc GmbH zugänglich. Die Anmeldung erfolgt über Microsoft Entra ID im Rahmen unseres Microsoft-365-Vertrags. Das Spiel erhält dabei nur Ihren Namen und Ihre Konto-Kennung, um den Zugang zu prüfen. Der Anmeldestatus wird im lokalen Speicher Ihres Browsers gehalten, bis Sie sich abmelden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, das Spiel auf Beschäftigte zu beschränken.</p>
 <h3>Gemeinsame Bestenliste</h3>
-<p>Wenn Sie nach einer Fahrt auf „Eintragen“ klicken, speichern wir den von Ihnen gewählten Anzeigenamen, Ihre Punktzahl, die gefahrenen Meter, gesammelte Töpfe, Slalom-Serie, Super-Tricks und das Datum in einer SharePoint-Liste im Microsoft 365 der kpc GmbH. Pro Person wird nur der beste Punktestand geführt. Die Liste ist für alle Beschäftigten der kpc GmbH sichtbar; ändern oder löschen können Sie nur Ihren eigenen Eintrag, jederzeit über „Meinen Eintrag löschen“. Die Teilnahme ist freiwillig. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch das Eintragen); Sie können sie jederzeit durch Löschen Ihres Eintrags widerrufen. Die Liste wird nach Ende der Adventsaktion gelöscht.</p>
+<p>Wenn Sie nach einer Fahrt auf „In Bestenliste eintragen“ klicken, speichern wir Ihren Vornamen und den Anfangsbuchstaben Ihres Nachnamens aus Ihrem kpc-Konto, Ihre Punktzahl, die gefahrenen Meter, gesammelte Töpfe, Slalom-Serie, Super-Tricks und das Datum in einer SharePoint-Liste im Microsoft 365 der kpc GmbH. Pro Person wird nur der beste Punktestand geführt. Angezeigt wird der Vorname, bei gleichen Vornamen zusätzlich der Anfangsbuchstabe des Nachnamens. Die Liste ist für alle Beschäftigten der kpc GmbH sichtbar; ändern kann jede Person nur ihren eigenen Eintrag, und zwar nur durch ein besseres Ergebnis; selbst löschen lässt sich ein Eintrag nicht. Die Teilnahme ist freiwillig. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung durch das Eintragen); Sie können sie jederzeit widerrufen; Ihr Eintrag wird dann gelöscht. Wenden Sie sich dazu an die kpc GmbH (Kontakt siehe Datenschutzerklärung). Die Liste wird nach Ende der Adventsaktion gelöscht.</p>
 <h3>Hosting über GitHub Pages</h3>
 <p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA, ein Unternehmen der Microsoft Corporation). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit sowie Angaben zum Browser. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung des Spiels. Dabei können Daten in die USA übermittelt werden. GitHub stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework. Einzelheiten: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <h3>Was das Spiel selbst speichert</h3>
-<p>Das Spiel setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und lädt außer der Microsoft-Anmeldung keine Inhalte von anderen Servern. Im lokalen Speicher Ihres Browsers merkt sich das Spiel nur Ihren zuletzt verwendeten Anzeigenamen und ob der Ton an- oder ausgeschaltet ist. Das dient allein der von Ihnen genutzten Funktion (§ 25 Abs. 2 Nr. 2 TDDDG) und lässt sich durch Löschen der Browserdaten entfernen.</p>
+<p>Das Spiel setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und lädt außer der Microsoft-Anmeldung keine Inhalte von anderen Servern. Im lokalen Speicher Ihres Browsers merkt sich das Spiel nur, ob der Ton an- oder ausgeschaltet ist, sowie den Anmeldestatus. Das dient allein der von Ihnen genutzten Funktion (§ 25 Abs. 2 Nr. 2 TDDDG) und lässt sich durch Löschen der Browserdaten entfernen.</p>
 <h3>Ihre Rechte</h3>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, etwa beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
 <p>Stand: Dezember 2026</p>
@@ -241,8 +241,11 @@ class En{constructor(e,t,r,n,o,i,a,s){this.canonicalAuthority=e,this._canonicalA
 {
 const CLIENT='c7830713-d109-4900-b94d-361ab9fd7cfa',TENANT='cba1b1fc-4a80-4da1-a7f1-e3e4614056eb',REDIR='https://kpcgmbh.github.io/Adventsspiel/';
 const g=document.getElementById('gmsg'),btn=document.getElementById('login');let pca=null;
-function nick(n){n=(n||'').trim();if(!n)return '';let f,l;if(n.includes(',')){[l,f]=n.split(',').map(x=>x.trim())}else{const p=n.split(/\s+/);f=p[0];l=p.length>1?p[p.length-1]:''}f=f.charAt(0).toUpperCase()+f.slice(1).toLowerCase();return l?f+' '+l.charAt(0).toUpperCase()+'.':f}
-function unlock(acc){document.body.classList.remove('locked');window.KPC_AUTH={pca};window.dispatchEvent(new Event('resize'));window.KPC_USER=acc.name||'';try{if(!localStorage.getItem('kpc-advent-nick'))localStorage.setItem('kpc-advent-nick',nick(acc.name))}catch(e){}window.dispatchEvent(new Event('kpc-auth'))}
+function cap(s){return s.split(/([\s-])/).map(p=>p.length>1||/[a-zäöüß]/i.test(p)?p.charAt(0).toUpperCase()+p.slice(1).toLowerCase():p).join('')}
+function splitName(acc){const c=acc.idTokenClaims||{};let f=c.given_name||'',l=c.family_name||'';const n=(acc.name||'').trim();
+ if(!f){if(n.includes(',')){const p=n.split(',');l=p[0].trim();f=(p[1]||'').trim()}else{const p=n.split(/\s+/);f=p[0]||'';l=p.length>1?p[p.length-1]:''}}
+ f=cap(f.trim())||'Unbekannt';l=cap(l.trim());return{first:f,initial:l?l.charAt(0).toUpperCase()+'.':''}}
+function unlock(acc){document.body.classList.remove('locked');window.KPC_AUTH={pca};window.KPC_NAME=splitName(acc);window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('kpc-auth'))}
 function gate(msg){g.textContent=msg||'';btn.disabled=false}
 (async()=>{btn.disabled=true;
  try{if(!window.msal)throw 0;
@@ -524,8 +527,8 @@ function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
 /* ---------- flow ---------- */
 function start(){ensureAC();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
 function showOver(){overShown=true;music(false);const s=S;$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
- $('fName').classList.remove('hide');$('saved').classList.add('hide');$('bSave').disabled=false;$('bSave').textContent='Eintragen';$('ovOver').classList.remove('hide');
- try{$('iName').value=localStorage.getItem('kpc-advent-nick')||''}catch(e){}}
+ $('fName').classList.remove('hide');$('saved').classList.add('hide');$('bSave').disabled=false;$('bSave').textContent='In Bestenliste eintragen';$('ovOver').classList.remove('hide');
+ const nm=window.KPC_NAME;$('asName').textContent=nm?'Eintrag als '+nm.first+' – gewertet wird nur dein bestes Ergebnis.':''}
 function setPause(p){if(!S.running||S.over)return;paused=p;$('ovPause').classList.toggle('hide',!p);music(!p)}
 $('go1').onclick=()=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});start()};
 $('go2').onclick=start;$('again').onclick=start;$('resume').onclick=()=>setPause(false);$('pz').onclick=()=>setPause(!paused);
@@ -556,17 +559,18 @@ async function loadList(){if(!rows.length){lbState='loading';render()}
   myItem=rows.find(r=>r.me)||null;lbState='ok'}
  catch(e){lbState='err'}
  render()}
-function row(e,i){return '<tr'+(e.me?' class="me"':'')+'><td>'+(i+1)+'.</td><td>'+esc(e.n)+'</td><td class="n">'+nf.format(e.s)+'</td><td class="n">'+esc(e.d)+'</td></tr>'}
+function firstOf(n){return String(n||'').replace(/\s+[A-ZÄÖÜ]\.$/,'').trim()||'Unbekannt'}
+function shown(e){const f=firstOf(e.n);return rows.filter(r=>firstOf(r.n)===f).length>1?e.n:f}
+function row(e,i){return '<tr'+(e.me?' class="me"':'')+'><td>'+(i+1)+'.</td><td>'+esc(shown(e))+'</td><td class="n">'+nf.format(e.s)+'</td><td class="n">'+esc(e.d)+'</td></tr>'}
 function render(){
  const top=rows.slice(0,20);let h=top.map(row).join('');
  const mi=rows.findIndex(r=>r.me);if(mi>=20)h+='<tr><td colspan="4" class="empty">…</td></tr>'+row(rows[mi],mi);
  $('tb').innerHTML=h||'<tr><td colspan="4" class="empty">'+(lbState==='loading'?'Bestenliste wird geladen …':lbState==='err'?'Die Bestenliste ist gerade nicht erreichbar.':'Noch keine Einträge – sei der Erste.')+'</td></tr>';
  $('note').textContent=lbState==='err'&&rows.length?'Die Bestenliste konnte nicht aktualisiert werden.':'Gewertet wird dein bester Punktestand. Die Liste sehen alle kpc-Kolleginnen und -Kollegen.';
- $('clr').classList.toggle('hide',!myItem)}
+ }
 function msg(t){$('fName').classList.add('hide');$('saved').textContent=t;$('saved').classList.remove('hide')}
 $('fName').addEventListener('submit',async e=>{e.preventDefault();
- const n=($('iName').value.trim()||'Anonym').slice(0,30),s=Math.floor(S.pts);
- try{localStorage.setItem('kpc-advent-nick',n)}catch(e){}
+ const nm=window.KPC_NAME||{first:'Unbekannt',initial:''},n=(nm.first+(nm.initial?' '+nm.initial:'')).slice(0,40),s=Math.floor(S.pts);
  $('bSave').disabled=true;$('bSave').textContent='Speichert …';
  try{await loadList();if(lbState!=='ok')throw 0;
   const f={Title:n,Punkte:s,Meter:Math.floor(S.pz),Toepfe:S.pots,Serie:S.best,Tricks:S.tricks,Datum:today()};
@@ -576,9 +580,8 @@ $('fName').addEventListener('submit',async e=>{e.preventDefault();
   else{await gfetch('/items',{method:'POST',body:JSON.stringify({fields:f})});t='Eingetragen!'}
   await loadList();const r=rows.findIndex(x=>x.me)+1;msg(t+(r?' Du bist auf Platz '+r+'.':''))}
  catch(err){msg('Eintragen ist gerade nicht möglich. Bitte später erneut versuchen.')}
- $('bSave').disabled=false;$('bSave').textContent='Eintragen'});
-$('clr').onclick=async()=>{if(!myItem)return;if(!delArm){delArm=1;$('clr').textContent='Wirklich löschen?';setTimeout(()=>{delArm=0;$('clr').textContent='Meinen Eintrag löschen'},3000);return}
- delArm=0;$('clr').textContent='Meinen Eintrag löschen';try{await gfetch('/items/'+myItem.id,{method:'DELETE'})}catch(e){}loadList()};
+ $('bSave').disabled=false;$('bSave').textContent='In Bestenliste eintragen'});
+
 window.addEventListener('kpc-auth',()=>loadList());if(authPca())loadList();
 
 /* ---------- input ---------- */
