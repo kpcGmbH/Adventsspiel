@@ -92,7 +92,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
    <div class="keys dk"><span>←</span><span>→</span></div>
    <p class="dk">Lenken mit den Pfeiltasten, hüpfen mit der Leertaste. Drück eine Pfeiltaste, um loszufahren.</p>
    <div class="cm" role="group" aria-label="Steuerung"><button data-m="btn" aria-pressed="true">Tasten</button><button data-m="tilt" aria-pressed="false">Neigen</button></div><p id="cmMsg"></p>
-   <p style="font-size:15px">Tippen aufs Spielfeld (oder Leertaste) lässt dich hüpfen – über Steine, aber nicht über Bäume. Dein bestes Ergebnis erscheint automatisch mit deinem Vornamen in der Bestenliste.</p>
+   <p style="font-size:15px">Tippen aufs Spielfeld (oder Leertaste) lässt dich hüpfen – über Steine, aber nicht über Bäume. Auf Schanzen gibt’s dafür einen Trick. Dein bestes Ergebnis erscheint automatisch mit deinem Vornamen in der Bestenliste.</p>
    <button class="btn" id="go2">Los geht’s!</button>
   </div></div>
   <div class="ov hide" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="resume">Weiterfahren</button></div></div>
@@ -121,7 +121,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
   <li><svg viewBox="0 0 40 32"><rect x="2" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><rect x="22" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><path d="M12 12l-4 4 4 4M28 12l4 4-4 4" fill="none" stroke="#fff"/></svg><span><strong>Los geht’s</strong>Lenke am Desktop mit den Pfeiltasten. Am Smartphone wählst du vor dem Start: Tasten im Spielfeld oder Handy neigen.</span></li>
   <li><svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="14" rx="3" fill="#895612"/><rect x="8" y="10" width="24" height="3" fill="#a8701f"/><rect x="4" y="14" width="5" height="3" fill="#5e3a0b"/><rect x="31" y="14" width="5" height="3" fill="#5e3a0b"/></svg><span><strong>Töpfe sammeln</strong>Jeder kupferne kpc-Kochtopf bringt 250 Extrapunkte. Einmal am Tag versteckt sich ein goldener Adventstopf mit 2.000 Punkten.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M20 3 11 17h18zM20 9 9 25h22z" fill="#2f5249"/><ellipse cx="33" cy="25" rx="5" ry="3.5" fill="#676C6F"/></svg><span><strong>Augen auf</strong>Weiche Bäumen und Steinen aus – bei einem Zusammenstoß ist die Fahrt vorbei.</span></li>
-  <li><svg viewBox="0 0 40 32"><path d="M8 8h24l4 16H4z" fill="#cfd3d5"/><path d="M4 21h32v4H4z" fill="#895612"/></svg><span><strong>Hüpfen &amp; Schanzen</strong>Leertaste oder Tippen aufs Spielfeld: ein kleiner Hüpfer über Steine – Bäume sind zu hoch. Schanzen tragen dich über alles. Auf der kupfernen Super-Schanze in der Luft noch einmal Leertaste oder Tippen: Super-Trick mit 1.000 Extrapunkten.</span></li>
+  <li><svg viewBox="0 0 40 32"><path d="M8 8h24l4 16H4z" fill="#cfd3d5"/><path d="M4 21h32v4H4z" fill="#895612"/></svg><span><strong>Hüpfen &amp; Schanzen</strong>Leertaste oder Tippen aufs Spielfeld: ein kleiner Hüpfer über Steine – Bäume sind zu hoch. Schanzen tragen dich über alles. Auf der Schanze (kurz vorher oder in der Luft) Leertaste oder Tippen: Trick mit 300 Punkten, auf der kupfernen Super-Schanze 1.000 Punkte.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M8 28V4M32 28V4" stroke="#676C6F" stroke-width="2"/><path d="M8 4l10 4-10 4zM32 4l-10 4 10 4z" fill="#895612"/></svg><span><strong>Slalom</strong>Jedes Tor in Folge bringt 100 Punkte mehr – bis 1.200 beim zwölften Tor. Verpasst du eins, geht es wieder bei 100 los.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M4 26h32" stroke="#676C6F"/><path d="M6 24 18 14l6 4 10-10" fill="none" stroke="#895612" stroke-width="2"/></svg><span><strong>Schwung</strong>Je länger du unterwegs bist, desto schneller wird der Schlitten.</span></li>
  </ul>
@@ -386,7 +386,7 @@ const keys={l:0,r:0},tch={l:0,r:0};let ctrl='btn',tiltDir=0,tiltOK=false;try{if(
 let S,last=0,overShown=false,paused=false;
 const dayKey=()=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const goldDone=()=>{try{return localStorage.getItem('kpc-advent-gold')===dayKey()}catch(e){return false}};
-function newState(){return{gold:goldDone()?0:250+Math.random()*650,goldSpawned:false,px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,hop:false,hopCd:0,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
+function newState(){return{gold:goldDone()?0:250+Math.random()*650,goldSpawned:false,px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,hop:false,hopCd:0,tapT:-9,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
 function free(x,z,r){return !S.objs.some(o=>Math.abs(o.z-z)<6&&Math.abs(o.x-x)<r+(o.w||o.r||.6)+.6)}
 function add(o){S.objs.push(o)}
 function spawnRow(z){
@@ -419,7 +419,7 @@ function step(dt){
  s.px=Math.max(-RW+.55,Math.min(RW-.55,s.px));
  const dd=s.v*dt;s.pz+=dd;s.pts+=dd;s.heading+=kap*dd;
  if(inAir){if(s.pz>=s.airE){s.air=0;if(s.hop){s.hop=false;s.hopCd=.35}sfx('land')}else s.air=Math.max(.001,(s.pz-s.airS)/(s.airE-s.airS))}
- if(s.trick>0&&s.trick<1)s.trick=Math.min(1,s.trick+dt*1.6);
+ if(s.trick>0&&s.trick<1)s.trick=Math.min(1,s.trick+dt*(s.sup?1.6:2.4));
  fill();
  const pz=s.pz,pz0=pz-dd;
  for(const o of s.objs){
@@ -428,7 +428,7 @@ function step(dt){
   if(o.k==='G'){if(!o.got&&o.z>pz0-1&&o.z<pz+1&&Math.abs(dx)<1){o.got=1;s.pts+=2000;s.gold=0;try{localStorage.setItem('kpc-advent-gold',dayKey())}catch(e){}fx('Goldener Adventstopf  +2.000');sfx('trick');updGold()}}
   else if(o.k==='p'){if(!o.got&&o.z>pz0-.9&&o.z<pz+.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
   else if(o.k==='t'||o.k==='s'){if((!s.air||(s.hop&&o.k==='t'))&&o.z>pz0-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
-  else if(o.k==='j'||o.k==='S'){if(!o.used&&!s.air&&cross&&Math.abs(dx)<o.w){o.used=1;s.sup=o.k==='S';s.hop=false;s.airS=pz;s.airE=pz+(s.sup?40:24);s.air=.001;s.trick=0;s.tricked=false;sfx('jump')}}
+  else if(o.k==='j'||o.k==='S'){if(!o.used&&(!s.air||s.hop)&&cross&&Math.abs(dx)<o.w+.25){o.used=1;s.sup=o.k==='S';s.hop=false;s.airS=pz;s.airE=pz+(s.sup?40:28);s.air=.001;s.trick=0;s.tricked=false;sfx('jump');if(s.t-s.tapT<.45)doTrick()}}
   else if(o.k==='g'){if(!o.done&&cross){o.done=1;if(o.n===1)s.streak=0;
    if(Math.abs(dx)<o.w){s.streak=Math.min(12,s.streak+1);const b=s.streak*100;s.pts+=b;s.best=Math.max(s.best,s.streak);o.ok=1;fx('Tor '+s.streak+'  +'+b);sfx('gate')}
    else{if(s.streak)fx('Tor verpasst');s.streak=0;sfx('miss')}}}
@@ -436,7 +436,8 @@ function step(dt){
  s.objs=s.objs.filter(o=>!o.dead);
 }
 function crash(){S.over=true;S.crashT=0;sfx('crash')}
-function trick(){const s=S;if(!s||!s.running||s.over||paused)return;if(s.air&&s.sup&&!s.tricked){s.tricked=true;s.tricks++;s.trick=.001;s.pts+=1000;fx('Super-Trick  +1.000');sfx('trick')}else if(!s.air&&s.hopCd<=0){s.hop=true;s.sup=false;s.airS=s.pz;s.airE=s.pz+Math.max(7,s.v*.42);s.air=.001;sfx('hop')}}
+function doTrick(){const s=S;if(!s.air||s.hop||s.tricked)return false;s.tricked=true;s.tricks++;s.trick=.001;const b=s.sup?1000:300;s.pts+=b;fx((s.sup?'Super-Trick':'Trick')+'  +'+nf.format(b));sfx('trick');return true}
+function trick(){const s=S;if(!s||!s.running||s.over||paused)return;s.tapT=s.t;if(doTrick())return;if(s.air)return;if(s.hopCd<=0){s.hop=true;s.sup=false;s.airS=s.pz;s.airE=s.pz+Math.max(7,s.v*.42);s.air=.001;sfx('hop')}}
 
 /* ---------- rendering ---------- */
 const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(.6,2.6),s:rnd(.4,1)}));
