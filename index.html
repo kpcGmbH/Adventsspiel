@@ -75,7 +75,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
 <section class="stage" id="stage">
  <div class="wrap" id="wrap">
   <canvas id="cv" aria-label="Spielfeld"></canvas>
-  <div class="hud" id="hud"><span class="chip"><b id="hM">0</b>Meter</span><span class="chip"><b id="hP">0</b>Töpfe</span><span class="chip cu"><b id="hS">0</b>Punkte</span><span class="chip hide" id="hGc"><b id="hG">0</b>/12 Slalom</span></div>
+  <div class="hud" id="hud"><span class="chip"><b id="hM">0</b>Meter</span><span class="chip"><b id="hP">0</b>Töpfe</span><span class="chip cu"><b id="hS">0</b>Punkte</span><span class="chip hide" id="hTc"><b id="hT"></b><span id="hTn"></span></span><span class="chip hide" id="hGc"><b id="hG">0</b>/12 Slalom</span></div>
   <div class="tools">
    <button id="snd" aria-label="Ton einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndW" d="M17 9l5 6m0-6-5 6"/></svg></button>
    <button id="fs" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -88,6 +88,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
   <div class="ov" id="ovStart"><div class="card">
    <h2>Bereit für die Abfahrt?</h2>
    <p class="prize2" id="prize2"></p>
+   <p class="prize2 hide" id="goldInfo">Heute wartet ein goldener Adventstopf auf dich: +2.000 Punkte, einmal pro Tag!</p>
    <div class="keys dk"><span>←</span><span>→</span></div>
    <p class="dk">Lenken mit den Pfeiltasten, hüpfen mit der Leertaste. Drück eine Pfeiltaste, um loszufahren.</p>
    <div class="cm" role="group" aria-label="Steuerung"><button data-m="btn" aria-pressed="true">Tasten</button><button data-m="tilt" aria-pressed="false">Neigen</button></div><p id="cmMsg"></p>
@@ -118,7 +119,7 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
  <h2>So funktioniert das Spiel</h2>
  <ul>
   <li><svg viewBox="0 0 40 32"><rect x="2" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><rect x="22" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><path d="M12 12l-4 4 4 4M28 12l4 4-4 4" fill="none" stroke="#fff"/></svg><span><strong>Los geht’s</strong>Lenke am Desktop mit den Pfeiltasten. Am Smartphone wählst du vor dem Start: Tasten im Spielfeld oder Handy neigen.</span></li>
-  <li><svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="14" rx="3" fill="#895612"/><rect x="8" y="10" width="24" height="3" fill="#a8701f"/><rect x="4" y="14" width="5" height="3" fill="#5e3a0b"/><rect x="31" y="14" width="5" height="3" fill="#5e3a0b"/></svg><span><strong>Töpfe sammeln</strong>Jeder kupferne kpc-Kochtopf bringt 250 Extrapunkte.</span></li>
+  <li><svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="14" rx="3" fill="#895612"/><rect x="8" y="10" width="24" height="3" fill="#a8701f"/><rect x="4" y="14" width="5" height="3" fill="#5e3a0b"/><rect x="31" y="14" width="5" height="3" fill="#5e3a0b"/></svg><span><strong>Töpfe sammeln</strong>Jeder kupferne kpc-Kochtopf bringt 250 Extrapunkte. Einmal am Tag versteckt sich ein goldener Adventstopf mit 2.000 Punkten.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M20 3 11 17h18zM20 9 9 25h22z" fill="#2f5249"/><ellipse cx="33" cy="25" rx="5" ry="3.5" fill="#676C6F"/></svg><span><strong>Augen auf</strong>Weiche Bäumen und Steinen aus – bei einem Zusammenstoß ist die Fahrt vorbei.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M8 8h24l4 16H4z" fill="#cfd3d5"/><path d="M4 21h32v4H4z" fill="#895612"/></svg><span><strong>Hüpfen &amp; Schanzen</strong>Leertaste oder Tippen aufs Spielfeld: ein kleiner Hüpfer über Steine – Bäume sind zu hoch. Schanzen tragen dich über alles. Auf der kupfernen Super-Schanze in der Luft noch einmal Leertaste oder Tippen: Super-Trick mit 1.000 Extrapunkten.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M8 28V4M32 28V4" stroke="#676C6F" stroke-width="2"/><path d="M8 4l10 4-10 4zM32 4l-10 4 10 4z" fill="#895612"/></svg><span><strong>Slalom</strong>Jedes Tor in Folge bringt 100 Punkte mehr – bis 1.200 beim zwölften Tor. Verpasst du eins, geht es wieder bei 100 los.</span></li>
@@ -139,6 +140,8 @@ tr.me td{color:#fff;background:#895612}
 </style>
 <section class="list" id="liste">
  <h2>Bestenliste</h2>
+ <div class="cm" style="display:flex;justify-content:flex-start;margin:0 0 14px" role="group" aria-label="Wertung"><button id="tabAll" aria-pressed="true">Gesamt</button><button id="tabDay" aria-pressed="false">Champion des Tages</button></div>
+ <p class="prize" id="dayChamp" style="max-width:720px"></p>
  <p class="note" id="note"></p>
  <table><thead><tr><th>Platz</th><th>Name</th><th class="n">Punkte</th><th class="n">Datum</th></tr></thead><tbody id="tb"></tbody></table>
  
@@ -161,7 +164,7 @@ footer a{display:inline-block;padding:8px 2px}
 <h3>Anmeldung mit dem kpc-Microsoft-Konto</h3>
 <p>Das Spiel ist nur für Beschäftigte der kpc GmbH zugänglich. Die Anmeldung erfolgt über Microsoft Entra ID im Rahmen unseres Microsoft-365-Vertrags. Das Spiel erhält dabei nur Ihren Namen und Ihre Konto-Kennung, um den Zugang zu prüfen. Die Anmeldung läuft automatisch im Hintergrund, wenn Sie im Browser bereits bei Microsoft 365 angemeldet sind. Der Anmeldestatus wird im lokalen Speicher Ihres Browsers gehalten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, das Spiel auf Beschäftigte zu beschränken.</p>
 <h3>Gemeinsame Bestenliste</h3>
-<p>Nach jeder Fahrt prüft das Spiel automatisch, ob Sie Ihren bisherigen Bestwert übertroffen haben. Ist das der Fall oder gibt es noch keinen Eintrag, speichern wir Ihren Vornamen und den Anfangsbuchstaben Ihres Nachnamens aus Ihrem kpc-Konto, Ihre Punktzahl, die gefahrenen Meter, gesammelte Töpfe, Slalom-Serie, Super-Tricks und das Datum in einer SharePoint-Liste im Microsoft 365 der kpc GmbH. Pro Person wird nur der beste Punktestand geführt. Angezeigt wird der Vorname, bei gleichen Vornamen zusätzlich der Anfangsbuchstabe des Nachnamens. Die Liste ist für alle Beschäftigten der kpc GmbH sichtbar; ändern kann jede Person nur ihren eigenen Eintrag, und zwar nur durch ein besseres Ergebnis; selbst löschen lässt sich ein Eintrag nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer gemeinsamen Bestenliste als freiwillige Teamaktion in der Adventszeit. Das Spielen selbst ist freiwillig. Sie können der Speicherung jederzeit widersprechen (Art. 21 DSGVO); Ihr Eintrag wird dann gelöscht. Wenden Sie sich dazu an die kpc GmbH (Kontakt siehe Datenschutzerklärung). Bitte beachten Sie, dass bei einer weiteren Fahrt erneut ein Eintrag entsteht. Das Adventsspiel endet am 6. Januar 2027 um 23:59 Uhr; danach werden keine Ergebnisse mehr gespeichert. Die Liste wird nach Bekanntgabe der Gewinnerin oder des Gewinners gelöscht.</p>
+<p>Nach jeder Fahrt prüft das Spiel automatisch, ob Sie Ihren bisherigen Bestwert übertroffen haben. Ist das der Fall oder gibt es noch keinen Eintrag, speichern wir Ihren Vornamen und den Anfangsbuchstaben Ihres Nachnamens aus Ihrem kpc-Konto, Ihre Punktzahl, die gefahrenen Meter, gesammelte Töpfe, Slalom-Serie, Super-Tricks und das Datum in einer SharePoint-Liste im Microsoft 365 der kpc GmbH. Pro Person wird nur der beste Punktestand geführt, für die Tageswertung zusätzlich der beste Punktestand des jeweiligen Tages. Angezeigt wird der Vorname, bei gleichen Vornamen zusätzlich der Anfangsbuchstabe des Nachnamens. Die Liste ist für alle Beschäftigten der kpc GmbH sichtbar; ändern kann jede Person nur ihren eigenen Eintrag, und zwar nur durch ein besseres Ergebnis; selbst löschen lässt sich ein Eintrag nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer gemeinsamen Bestenliste als freiwillige Teamaktion in der Adventszeit. Das Spielen selbst ist freiwillig. Sie können der Speicherung jederzeit widersprechen (Art. 21 DSGVO); Ihr Eintrag wird dann gelöscht. Wenden Sie sich dazu an die kpc GmbH (Kontakt siehe Datenschutzerklärung). Bitte beachten Sie, dass bei einer weiteren Fahrt erneut ein Eintrag entsteht. Das Adventsspiel endet am 6. Januar 2027 um 23:59 Uhr; danach werden keine Ergebnisse mehr gespeichert. Die Liste wird nach Bekanntgabe der Gewinnerin oder des Gewinners gelöscht.</p>
 <h3>Hosting über GitHub Pages</h3>
 <p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA, ein Unternehmen der Microsoft Corporation). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit sowie Angaben zum Browser. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung des Spiels. Dabei können Daten in die USA übermittelt werden. GitHub stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework. Einzelheiten: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <h3>Was das Spiel selbst speichert</h3>
@@ -300,13 +303,13 @@ const S_TREE=mk(3.2,5.4,g=>fir(g,5.2,3.1,false));
 const S_TREE2=mk(2.6,6.2,g=>fir(g,6,2.5,false));
 const S_LIT=mk(3.2,5.4,g=>fir(g,5.2,3.1,true,7));
 const S_STONE=mk(1.4,.9,g=>{g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.7,.14);g.fillStyle='#5f6467';el(g,0,-.32,.62,.34);g.fillStyle='#7c8285';el(g,-.18,-.42,.32,.18);g.fillStyle='#fff';el(g,.03,-.6,.42,.12)});
-function potDraw(g){g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.45,.1);
- g.fillStyle=CUD;g.fillRect(-.52,-.62,.14,.08);g.fillRect(.38,-.62,.14,.08);
- g.fillStyle=CU;g.beginPath();g.moveTo(-.38,-.66);g.lineTo(.38,-.66);g.lineTo(.36,-.16);g.quadraticCurveTo(0,-.08,-.36,-.16);g.closePath();g.fill();
- g.fillStyle='#b07a35';g.fillRect(-.33,-.6,.06,.38);g.fillStyle='#a8701f';el(g,0,-.68,.42,.07);g.fillStyle=CUD;el(g,0,-.76,.07,.05);
+function potDraw(g,gold){const C1=gold?'#d9a441':CU,C2=gold?'#f6d98a':'#b07a35',C3=gold?'#c48f2c':'#a8701f',C4=gold?'#8a5a12':CUD;g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.45,.1);
+ g.fillStyle=C4;g.fillRect(-.52,-.62,.14,.08);g.fillRect(.38,-.62,.14,.08);
+ g.fillStyle=C1;g.beginPath();g.moveTo(-.38,-.66);g.lineTo(.38,-.66);g.lineTo(.36,-.16);g.quadraticCurveTo(0,-.08,-.36,-.16);g.closePath();g.fill();
+ g.fillStyle=C2;g.fillRect(-.33,-.6,.06,.38);g.fillStyle=C3;el(g,0,-.68,.42,.07);g.fillStyle=C4;el(g,0,-.76,.07,.05);
  const m=g.getTransform();g.save();g.setTransform(1,0,0,1,0,0);const px=m.a;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
  g.font='300 '+Math.round(.3*px)+'px RCL,"Roboto Condensed",sans-serif';g.fillText('kpc',m.e,m.f-.4*px);g.restore()}
-let S_POT=mk(1.1,.95,potDraw,150);
+let S_POT=mk(1.1,.95,g=>potDraw(g,false),150),S_GOLD=mk(1.1,.95,g=>potDraw(g,true),150);
 function rampDraw(g,sup){const w=1.45,tw=1.12,h=1.2;
  g.fillStyle='rgba(30,45,55,.28)';el(g,0,-.02,w*1.15,.16);
  /* Holzflanken */
@@ -381,11 +384,14 @@ function curveAt(i){if(i<0)return 0;while(curves.length<=i){if(cgen.left<=0){con
 /* ---------- game state ---------- */
 const keys={l:0,r:0},tch={l:0,r:0};let ctrl='btn',tiltDir=0,tiltOK=false;try{if(localStorage.getItem('kpc-advent-ctrl')==='tilt')ctrl='tilt'}catch(e){}
 let S,last=0,overShown=false,paused=false;
-function newState(){return{px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,hop:false,hopCd:0,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
+const dayKey=()=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+const goldDone=()=>{try{return localStorage.getItem('kpc-advent-gold')===dayKey()}catch(e){return false}};
+function newState(){return{gold:goldDone()?0:250+Math.random()*650,goldSpawned:false,px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,hop:false,hopCd:0,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
 function free(x,z,r){return !S.objs.some(o=>Math.abs(o.z-z)<6&&Math.abs(o.x-x)<r+(o.w||o.r||.6)+.6)}
 function add(o){S.objs.push(o)}
 function spawnRow(z){
  const d=Math.min(1,S.pz/3500);
+ if(S.gold&&!S.goldSpawned&&z>=S.gold){S.goldSpawned=true;add({k:'G',x:rnd(-RW+1.2,RW-1.2),z:z+4})}
  if(S.slal>0){
   if(S.slRow++%3===0){const gx=S.gdir*rnd(.6,2.2);S.gdir*=-1;add({k:'g',x:gx,z,w:1.55,n:13-S.slal,done:0});S.slal--;if(Math.random()<.35)add({k:'p',x:gx,z:z+3});if(S.slal===0)S.lastSl=z}
   return;
@@ -419,7 +425,8 @@ function step(dt){
  for(const o of s.objs){
   if(o.z<pz-8){o.dead=1;continue}
   const dx=o.x-s.px,cross=o.z<=pz&&o.z>pz0;
-  if(o.k==='p'){if(!o.got&&o.z>pz0-.9&&o.z<pz+.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
+  if(o.k==='G'){if(!o.got&&o.z>pz0-1&&o.z<pz+1&&Math.abs(dx)<1){o.got=1;s.pts+=2000;s.gold=0;try{localStorage.setItem('kpc-advent-gold',dayKey())}catch(e){}fx('Goldener Adventstopf  +2.000');sfx('trick');updGold()}}
+  else if(o.k==='p'){if(!o.got&&o.z>pz0-.9&&o.z<pz+.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
   else if(o.k==='t'||o.k==='s'){if((!s.air||(s.hop&&o.k==='t'))&&o.z>pz0-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
   else if(o.k==='j'||o.k==='S'){if(!o.used&&!s.air&&cross&&Math.abs(dx)<o.w){o.used=1;s.sup=o.k==='S';s.hop=false;s.airS=pz;s.airE=pz+(s.sup?40:24);s.air=.001;s.trick=0;s.tricked=false;sfx('jump')}}
   else if(o.k==='g'){if(!o.done&&cross){o.done=1;if(o.n===1)s.streak=0;
@@ -478,6 +485,9 @@ function draw(time){
    sprite(sp,side*off,dz+hash(i+j*2.2)*SEG,sc)}}}
  for(const o of s.objs){const dz=o.z-camZ;if(dz<dzMin*.8||dz>ZFAR)continue;
   if(o.k==='t')sprite(S_TREE,o.x,dz,.72);else if(o.k==='s')sprite(S_STONE,o.x,dz,1);
+  else if(o.k==='G'&&!o.got){L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+o.x,dz);const b=Math.sin(tt*4)*.1*sc,pw=S_GOLD.w*sc*1.25,ph=S_GOLD.h*sc*1.25;
+    const gr=cx.createRadialGradient(sx,sy-ph*.6,0,sx,sy-ph*.6,pw*1.1);gr.addColorStop(0,'rgba(255,215,120,.55)');gr.addColorStop(1,'rgba(255,215,120,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(sx,sy-ph*.6,pw*1.1,0,7);cx.fill();
+    cx.drawImage(S_GOLD.img,sx-pw/2,sy-ph-sc*.2+b,pw,ph);cx.fillStyle='rgba(255,245,215,'+((Math.sin(tt*7)+1)/2)+')';for(let k=0;k<3;k++){const a=tt*2+k*2.1;cx.beginPath();cx.arc(sx+Math.cos(a)*pw*.55,sy-ph*.7+Math.sin(a)*ph*.4+b,sc*.07,0,7);cx.fill()}}])}
   else if(o.k==='p'&&!o.got){L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+o.x,dz);const b=Math.sin(tt*5+o.z)*.08*sc;const pw=S_POT.w*sc,ph=S_POT.h*sc;cx.drawImage(S_POT.img,sx-pw/2,sy-ph-sc*.15+b,pw,ph);
     const a=(Math.sin(tt*6+o.z)+1)/2;cx.fillStyle='rgba(255,240,210,'+a+')';const r=sc*.12;cx.beginPath();cx.arc(sx+sc*.35,sy-ph-sc*.1+b,r,0,7);cx.fill()}])}
   else if(o.k==='j'||o.k==='S')sprite(o.k==='S'?S_SRAMP:S_RAMP,o.x,dz,1);
@@ -538,7 +548,7 @@ function particles(dt){
 }
 /* ---------- HUD ---------- */
 const hud={};function setT(id,v){if(hud[id]!==v){hud[id]=v;$(id).textContent=v}}
-function updHud(){const s=S;setT('hM',nf.format(Math.floor(s.pz)));setT('hP',String(s.pots));setT('hS',nf.format(Math.floor(s.pts)));
+function updHud(){const s=S;if(typeof rows!=='undefined'){const others=rows.filter(r=>!r.me&&r.s>s.pts).sort((a,b)=>a.s-b.s);const on=s.running&&rows.some(r=>!r.me);$('hTc').classList.toggle('hide',!on);if(on){if(others.length){setT('hT',nf.format(Math.ceil(others[0].s-s.pts)+1));setT('hTn','bis '+shown(others[0]))}else{setT('hT','Platz 1');setT('hTn','– weiter so!')}}}setT('hM',nf.format(Math.floor(s.pz)));setT('hP',String(s.pots));setT('hS',nf.format(Math.floor(s.pts)));
  $('hGc').classList.toggle('hide',!s.streak);setT('hG',String(s.streak))}
 
 function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
@@ -546,7 +556,7 @@ function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
  requestAnimationFrame(loop)}
 
 /* ---------- flow ---------- */
-function start(){ensureAC();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
+function start(){ensureAC();updGold();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
 function showOver(){overShown=true;music(false);const s=S;$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
  $('ovOver').classList.remove('hide');autoSave({s:Math.floor(s.pts),m:Math.floor(s.pz),p:s.pots,g:s.best,k:s.tricks})}
 function setPause(p){if(!S.running||S.over)return;paused=p;$('ovPause').classList.toggle('hide',!p);music(!p)}
@@ -573,22 +583,30 @@ async function gfetch(path,opt){const tk=await token();opt=opt||{};
  const r=await fetch(path.startsWith('http')?path:GBASE+path,Object.assign({},opt,{headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'}}));
  if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()}
 async function loadList(){if(!rows.length){lbState='loading';render()}
- try{let d=await gfetch('/items?$expand=fields($select=Title,Punkte,Datum)&$top=500'),all=d.value||[];
+ try{let d=await gfetch('/items?$expand=fields($select=Title,Punkte,Datum,TagDatum,TagPunkte)&$top=500'),all=d.value||[];
   while(d['@odata.nextLink']){d=await gfetch(d['@odata.nextLink']);all=all.concat(d.value||[])}
   const me=myOid();
-  rows=all.map(it=>({id:it.id,me:!!me&&((it.createdBy&&it.createdBy.user&&it.createdBy.user.id)===me),n:(it.fields&&it.fields.Title)||'Anonym',s:Number(it.fields&&it.fields.Punkte)||0,d:(it.fields&&it.fields.Datum)||'',lm:Date.parse(it.lastModifiedDateTime||0)})).filter(r=>!(r.lm>END)).sort((a,b)=>b.s-a.s);
+  rows=all.map(it=>({id:it.id,me:!!me&&((it.createdBy&&it.createdBy.user&&it.createdBy.user.id)===me),n:(it.fields&&it.fields.Title)||'Anonym',s:Number(it.fields&&it.fields.Punkte)||0,d:(it.fields&&it.fields.Datum)||'',lm:Date.parse(it.lastModifiedDateTime||0),td:(it.fields&&it.fields.TagDatum)||'',tp:Number(it.fields&&it.fields.TagPunkte)||0})).filter(r=>!(r.lm>END)).sort((a,b)=>b.s-a.s);
   myItem=rows.find(r=>r.me)||null;lbState='ok'}
  catch(e){lbState='err'}
  render()}
 function firstOf(n){return String(n||'').replace(/\s+[A-ZÄÖÜ]\.$/,'').trim()||'Unbekannt'}
 function shown(e){const f=firstOf(e.n);return rows.filter(r=>firstOf(r.n)===f).length>1?e.n:f}
 function row(e,i){return '<tr'+(e.me?' class="me"':'')+'><td>'+(i+1)+'.</td><td>'+esc(shown(e))+'</td><td class="n">'+nf.format(e.s)+'</td><td class="n">'+esc(e.d)+'</td></tr>'}
+let tab='all';const dayRows=()=>rows.filter(r=>r.td===dayKey()&&r.tp>0).slice().sort((a,b)=>b.tp-a.tp);
+function rivalText(){const i=rows.findIndex(r=>r.me);if(i<0)return '';if(i===0){const s2=rows[1];return s2?'Du führst mit '+nf.format(rows[0].s-s2.s)+' Punkten Vorsprung vor '+shown(s2)+'.':'Du führst!'}
+ const a=rows[i-1];return 'Noch '+nf.format(a.s-rows[i].s+1)+' Punkte bis Platz '+i+' ('+shown(a)+').'}
 function render(){
- const top=rows.slice(0,20);let h=top.map(row).join('');
- const mi=rows.findIndex(r=>r.me);if(mi>=20)h+='<tr><td colspan="4" class="empty">…</td></tr>'+row(rows[mi],mi);
- $('tb').innerHTML=h||'<tr><td colspan="4" class="empty">'+(lbState==='loading'?'Bestenliste wird geladen …':lbState==='err'?'Die Bestenliste ist gerade nicht erreichbar.':'Noch keine Einträge – sei der Erste.')+'</td></tr>';
- $('note').textContent=lbState==='err'&&rows.length?'Die Bestenliste konnte nicht aktualisiert werden.':ended()?'Endstand vom 6. Januar 2027, 23:59 Uhr. Die Bestenliste ist eingefroren.':'Gewertet wird dein bester Punktestand. Am 6. Januar um 23:59 Uhr wird der Stand eingefroren. Die Liste sehen alle kpc-Kolleginnen und -Kollegen.';
+ const list=tab==='day'?dayRows().map(r=>Object.assign({},r,{s:r.tp,d:'heute'})):rows;
+ const top=list.slice(0,20);let h=top.map(row).join('');
+ const mi=list.findIndex(r=>r.me);if(mi>=20)h+='<tr><td colspan="4" class="empty">…</td></tr>'+row(list[mi],mi);
+ $('tb').innerHTML=h||'<tr><td colspan="4" class="empty">'+(lbState==='loading'?'Bestenliste wird geladen …':lbState==='err'?'Die Bestenliste ist gerade nicht erreichbar.':tab==='day'?'Heute ist noch niemand gefahren – hol dir den Tagessieg!':'Noch keine Einträge – sei der Erste.')+'</td></tr>';
+ $('note').textContent=lbState==='err'&&rows.length?'Die Bestenliste konnte nicht aktualisiert werden.':tab==='day'?'Tageswertung: zählt die beste Fahrt von heute und beginnt jeden Tag um 0 Uhr neu. Über die Überraschung entscheidet die Gesamtwertung.':ended()?'Endstand vom 6. Januar 2027, 23:59 Uhr. Die Bestenliste ist eingefroren.':'Gewertet wird dein bester Punktestand. Am 6. Januar um 23:59 Uhr wird der Stand eingefroren. Die Liste sehen alle kpc-Kolleginnen und -Kollegen.';
+ const dc=dayRows()[0];$('dayChamp').innerHTML=dc&&!ended()?'<b>Champion des Tages:</b> '+esc(shown(dc))+' mit '+nf.format(dc.tp)+' Punkten':'';$('dayChamp').classList.toggle('hide',!(dc&&!ended()));
  updPrize()}
+function setTab(x){tab=x;$('tabAll').setAttribute('aria-pressed',x==='all');$('tabDay').setAttribute('aria-pressed',x==='day');render()}
+$('tabAll').onclick=()=>setTab('all');$('tabDay').onclick=()=>setTab('day');
+function updGold(){$('goldInfo').classList.toggle('hide',goldDone()||ended())}updGold();
 function updPrize(){let a,b;
  if(ended()){const w=rows[0];a='<b>Das Adventsspiel ist beendet.</b> '+(w?'Gewonnen hat <b>'+esc(shown(w))+'</b> mit '+nf.format(w.s)+' Punkten – herzlichen Glückwunsch!':'');b='Das Adventsspiel ist beendet – du kannst weiter zum Spaß fahren, Ergebnisse zählen nicht mehr.'}
  else{const ms=END-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);const P=(n,s,p)=>n+' '+(n===1?s:p);const left=d>0?P(d,'Tag','Tage')+' und '+P(h,'Stunde','Stunden'):h>0?P(h,'Stunde','Stunden')+' und '+P(m,'Minute','Minuten'):P(m,'Minute','Minuten');
@@ -600,12 +618,17 @@ let lastRun=null,saving=false;
 async function autoSave(run){lastRun=run;if(ended()){msg('Das Adventsspiel ist beendet. Die Bestenliste ist eingefroren – diese Fahrt zählt nicht mehr.');return}if(saving)return;saving=true;msg('Bestenliste wird aktualisiert …');
  const nm=window.KPC_NAME||{first:'Unbekannt',initial:''},n=(nm.first+(nm.initial?' '+nm.initial:'')).slice(0,40),s=run.s;
  try{await loadList();if(lbState!=='ok')throw 0;
-  const f={Title:n,Punkte:s,Meter:run.m,Toepfe:run.p,Serie:run.g,Tricks:run.k,Datum:today()};
-  let t;
-  if(myItem&&myItem.s>=s){if(myItem.n!==n)await gfetch('/items/'+myItem.id+'/fields',{method:'PATCH',body:JSON.stringify({Title:n})});t='Dein Bestwert bleibt '+nf.format(myItem.s)+' Punkte.'}
-  else if(myItem){await gfetch('/items/'+myItem.id+'/fields',{method:'PATCH',body:JSON.stringify(f)});t='Neuer Bestwert – automatisch in der Bestenliste gespeichert!'}
-  else{await gfetch('/items',{method:'POST',body:JSON.stringify({fields:f})});t='Dein Ergebnis steht jetzt in der Bestenliste!'}
-  await loadList();const r=rows.findIndex(x=>x.me)+1;msg(t+(r?' Du bist auf Platz '+r+'.':''))}
+  const dk=dayKey(),f={Title:n,Punkte:s,Meter:run.m,Toepfe:run.p,Serie:run.g,Tricks:run.k,Datum:today(),TagDatum:dk,TagPunkte:s};
+  let msgs=[];
+  if(!myItem){await gfetch('/items',{method:'POST',body:JSON.stringify({fields:f})});msgs.push('Dein Ergebnis steht jetzt in der Bestenliste!')}
+  else{const p={},dayBest=myItem.td===dk?myItem.tp:0;
+   if(s>myItem.s){Object.assign(p,f);msgs.push('Neuer Bestwert – automatisch gespeichert!')}else msgs.push('Dein Bestwert bleibt '+nf.format(myItem.s)+' Punkte.');
+   if(s>dayBest){p.TagDatum=dk;p.TagPunkte=s;if(s<=myItem.s)msgs.push('Neuer Tagesbestwert: '+nf.format(s)+'.')}
+   if(myItem.n!==n)p.Title=n;
+   if(Object.keys(p).length)await gfetch('/items/'+myItem.id+'/fields',{method:'PATCH',body:JSON.stringify(p)})}
+  await loadList();const r=rows.findIndex(x=>x.me)+1;if(r)msgs.push('Platz '+r+' gesamt.');const rv=rivalText();if(rv)msgs.push(rv);
+  const dr=dayRows(),di=dr.findIndex(x=>x.me);if(di===0)msgs.push('Du bist Champion des Tages!');else if(di>0)msgs.push('Heute Platz '+(di+1)+'.');
+  msg(msgs.join(' '))}
  catch(err){msg('Die Bestenliste ist gerade nicht erreichbar.',true)}
  saving=false}
 $('retry').onclick=()=>{if(lastRun)autoSave(lastRun)};
@@ -689,7 +712,7 @@ sndIcon();
 $('dsl').addEventListener('click',()=>{$('dsd').open=true});if(location.hash==='#datenschutz')$('dsd').open=true;
 S=newState();fill();render();
 const ro=new ResizeObserver(()=>layout());ro.observe(cv);layout();
-document.fonts&&document.fonts.load('300 20px RCL').then(()=>{S_POT=mk(1.1,.95,potDraw,150);S_SRAMP=mk(3.8,2.1,g=>rampDraw(g,true),110)}).catch(()=>{});
+document.fonts&&document.fonts.load('300 20px RCL').then(()=>{S_POT=mk(1.1,.95,g=>potDraw(g,false),150);S_GOLD=mk(1.1,.95,g=>potDraw(g,true),150);S_SRAMP=mk(3.8,2.1,g=>rampDraw(g,true),110)}).catch(()=>{});
 requestAnimationFrame(loop);
 }
 </script>
