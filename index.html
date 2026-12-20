@@ -65,7 +65,8 @@ form{display:flex;gap:8px;margin-bottom:12px}
 input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;border:1px solid var(--gr);border-radius:3px}
 .tpad{position:absolute;left:0;right:0;bottom:12px;display:none;justify-content:space-between;align-items:end;padding:0 12px;pointer-events:none}
 .tpad button{pointer-events:auto;width:70px;height:70px;border-radius:50%;border:1px solid #ffffff66;background:#12161899;display:grid;place-items:center;touch-action:none}
-.tpad #bT{width:88px;height:52px;border-radius:26px;background:#895612e6;border-color:var(--cu);color:#fff;font-size:17px}
+.cm{display:none;justify-content:center;gap:8px;margin:0 0 10px}.cm button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #ffffff66;background:#12161899;color:#fff;font-size:16px}.cm button[aria-pressed=true]{background:var(--cu);border-color:var(--cu)}#cmMsg{display:none;font-size:14px;color:#d6d9db;margin:0 0 12px}
+@media (hover:none),(pointer:coarse){.cm{display:flex}#cmMsg{display:block}.dk{display:none}}
 @media (hover:none),(pointer:coarse){.tpad{display:flex}}
 .hud .chip{}@media (max-width:560px){.chip{font-size:13px;padding:3px 9px}.chip b{font-size:18px}.hud{gap:6px;left:8px;top:8px}.tools{right:8px;top:8px;gap:6px}.tools button{width:40px;height:40px}}
 .hint{color:var(--sub);font-size:14px;text-align:center;margin:12px 16px 0}
@@ -81,13 +82,14 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
   </div>
   <div class="tpad">
    <button id="bL" aria-label="Links"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
-   <button id="bT">Trick</button>
    <button id="bR" aria-label="Rechts"><svg width="30" height="30" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
   </div>
   <div class="ov" id="ovStart"><div class="card">
-   <h2>Mit den Pfeiltasten lenken</h2>
-   <div class="keys"><span>←</span><span>→</span></div>
-   <p>Drück eine Pfeiltaste, um loszufahren. Auf dem Smartphone lenkst du mit den Tasten unten. Dein bestes Ergebnis erscheint automatisch mit deinem Vornamen in der Bestenliste.</p>
+   <h2>Bereit für die Abfahrt?</h2>
+   <div class="keys dk"><span>←</span><span>→</span></div>
+   <p class="dk">Lenken mit den Pfeiltasten, hüpfen mit der Leertaste. Drück eine Pfeiltaste, um loszufahren.</p>
+   <div class="cm" role="group" aria-label="Steuerung"><button data-m="btn" aria-pressed="true">Tasten</button><button data-m="tilt" aria-pressed="false">Neigen</button></div><p id="cmMsg"></p>
+   <p style="font-size:15px">Tippen aufs Spielfeld (oder Leertaste) lässt dich hüpfen – über Steine, aber nicht über Bäume. Dein bestes Ergebnis erscheint automatisch mit deinem Vornamen in der Bestenliste.</p>
    <button class="btn" id="go2">Los geht’s!</button>
   </div></div>
   <div class="ov hide" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="resume">Weiterfahren</button></div></div>
@@ -113,10 +115,10 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
 <section class="how">
  <h2>So funktioniert das Spiel</h2>
  <ul>
-  <li><svg viewBox="0 0 40 32"><rect x="2" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><rect x="22" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><path d="M12 12l-4 4 4 4M28 12l4 4-4 4" fill="none" stroke="#fff"/></svg><span><strong>Los geht’s</strong>Lenke den Schlitten am Desktop mit den Pfeiltasten, am Smartphone mit den Tasten im Spielfeld.</span></li>
+  <li><svg viewBox="0 0 40 32"><rect x="2" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><rect x="22" y="8" width="16" height="16" rx="2" fill="none" stroke="#676C6F"/><path d="M12 12l-4 4 4 4M28 12l4 4-4 4" fill="none" stroke="#fff"/></svg><span><strong>Los geht’s</strong>Lenke am Desktop mit den Pfeiltasten. Am Smartphone wählst du vor dem Start: Tasten im Spielfeld oder Handy neigen.</span></li>
   <li><svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="14" rx="3" fill="#895612"/><rect x="8" y="10" width="24" height="3" fill="#a8701f"/><rect x="4" y="14" width="5" height="3" fill="#5e3a0b"/><rect x="31" y="14" width="5" height="3" fill="#5e3a0b"/></svg><span><strong>Töpfe sammeln</strong>Jeder kupferne kpc-Kochtopf bringt 250 Extrapunkte.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M20 3 11 17h18zM20 9 9 25h22z" fill="#2f5249"/><ellipse cx="33" cy="25" rx="5" ry="3.5" fill="#676C6F"/></svg><span><strong>Augen auf</strong>Weiche Bäumen und Steinen aus – bei einem Zusammenstoß ist die Fahrt vorbei.</span></li>
-  <li><svg viewBox="0 0 40 32"><path d="M8 8h24l4 16H4z" fill="#cfd3d5"/><path d="M4 21h32v4H4z" fill="#895612"/></svg><span><strong>Schanzen</strong>Sie tragen dich über Hindernisse. Auf der kupfernen Super-Schanze in der Luft Leertaste drücken (oder „Trick“ tippen): 1.000 Extrapunkte.</span></li>
+  <li><svg viewBox="0 0 40 32"><path d="M8 8h24l4 16H4z" fill="#cfd3d5"/><path d="M4 21h32v4H4z" fill="#895612"/></svg><span><strong>Hüpfen &amp; Schanzen</strong>Leertaste oder Tippen aufs Spielfeld: ein kleiner Hüpfer über Steine – Bäume sind zu hoch. Schanzen tragen dich über alles. Auf der kupfernen Super-Schanze in der Luft noch einmal Leertaste oder Tippen: Super-Trick mit 1.000 Extrapunkten.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M8 28V4M32 28V4" stroke="#676C6F" stroke-width="2"/><path d="M8 4l10 4-10 4zM32 4l-10 4 10 4z" fill="#895612"/></svg><span><strong>Slalom</strong>Jedes Tor in Folge bringt 100 Punkte mehr – bis 1.200 beim zwölften Tor. Verpasst du eins, geht es wieder bei 100 los.</span></li>
   <li><svg viewBox="0 0 40 32"><path d="M4 26h32" stroke="#676C6F"/><path d="M6 24 18 14l6 4 10-10" fill="none" stroke="#895612" stroke-width="2"/></svg><span><strong>Schwung</strong>Je länger du unterwegs bist, desto schneller wird der Schlitten.</span></li>
  </ul>
@@ -274,7 +276,7 @@ let W=800,H=450,dpr=1,HY=150,PYs=380,pxm=50,F=600,camH=3;
 
 /* ---------- sprite atlas: pre-rendered in meters ---------- */
 const PPM=70;
-function mk(wm,hm,draw){const c=document.createElement('canvas');c.width=Math.ceil(wm*PPM);c.height=Math.ceil(hm*PPM);const g=c.getContext('2d');g.translate(c.width/2,c.height);g.scale(PPM,PPM);draw(g);return{img:c,w:wm,h:hm}}
+function mk(wm,hm,draw,ppm){ppm=ppm||PPM;const c=document.createElement('canvas');c.width=Math.ceil(wm*ppm);c.height=Math.ceil(hm*ppm);const g=c.getContext('2d');g.translate(c.width/2,c.height);g.scale(ppm,ppm);draw(g);return{img:c,w:wm,h:hm}}
 function el(g,x,y,rx,ry){g.beginPath();g.ellipse(x,y,Math.max(.001,rx),Math.max(.001,ry),0,0,7);g.fill()}
 function fir(g,h,w,lit,seed){
  g.fillStyle='rgba(30,45,55,.16)';el(g,0,-.02,w*.55,w*.14);
@@ -296,17 +298,32 @@ const S_TREE=mk(3.2,5.4,g=>fir(g,5.2,3.1,false));
 const S_TREE2=mk(2.6,6.2,g=>fir(g,6,2.5,false));
 const S_LIT=mk(3.2,5.4,g=>fir(g,5.2,3.1,true,7));
 const S_STONE=mk(1.4,.9,g=>{g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.7,.14);g.fillStyle='#5f6467';el(g,0,-.32,.62,.34);g.fillStyle='#7c8285';el(g,-.18,-.42,.32,.18);g.fillStyle='#fff';el(g,.03,-.6,.42,.12)});
-const S_POT=mk(1.1,.95,g=>{g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.45,.1);
+function potDraw(g){g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.45,.1);
  g.fillStyle=CUD;g.fillRect(-.52,-.62,.14,.08);g.fillRect(.38,-.62,.14,.08);
  g.fillStyle=CU;g.beginPath();g.moveTo(-.38,-.66);g.lineTo(.38,-.66);g.lineTo(.36,-.16);g.quadraticCurveTo(0,-.08,-.36,-.16);g.closePath();g.fill();
- g.fillStyle='#b07a35';g.fillRect(-.28,-.6,.09,.38);g.fillStyle='#a8701f';el(g,0,-.68,.42,.07);g.fillStyle=CUD;el(g,0,-.76,.07,.05)});
-function rampDraw(g,sup){const w=1.4;
- g.fillStyle='rgba(30,45,55,.2)';el(g,0,-.02,w*1.05,.12);
- g.fillStyle='#dfe5e8';g.beginPath();g.moveTo(-w,0);g.lineTo(w,0);g.lineTo(w*.92,-.85);g.lineTo(-w*.92,-.85);g.closePath();g.fill();
- g.fillStyle='#c4ccd0';g.fillRect(-w*.92,-.85,w*1.84,.12);
- g.fillStyle=sup?CU:'#aeb6ba';g.fillRect(-w,-.1,w*2,.1);
- if(sup){g.strokeStyle=CU;g.lineWidth=.1;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*.5-.18,-.35);g.lineTo(i*.5,-.55);g.lineTo(i*.5+.18,-.35);g.stroke()}}}
-const S_RAMP=mk(3,1,g=>rampDraw(g,false)),S_SRAMP=mk(3,1,g=>rampDraw(g,true));
+ g.fillStyle='#b07a35';g.fillRect(-.33,-.6,.06,.38);g.fillStyle='#a8701f';el(g,0,-.68,.42,.07);g.fillStyle=CUD;el(g,0,-.76,.07,.05);
+ const m=g.getTransform();g.save();g.setTransform(1,0,0,1,0,0);const px=m.a;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+ g.font='300 '+Math.round(.3*px)+'px RCL,"Roboto Condensed",sans-serif';g.fillText('kpc',m.e,m.f-.4*px);g.restore()}
+let S_POT=mk(1.1,.95,potDraw,150);
+function rampDraw(g,sup){const w=1.45,tw=1.12,h=1.2;
+ g.fillStyle='rgba(30,45,55,.28)';el(g,0,-.02,w*1.15,.16);
+ /* Holzflanken */
+ g.fillStyle='#5b3a17';g.beginPath();g.moveTo(-w,0);g.lineTo(w,0);g.lineTo(tw,-h);g.lineTo(-tw,-h);g.closePath();g.fill();
+ g.strokeStyle='#3e2710';g.lineWidth=.035;for(let i=1;i<4;i++){const y=-h*i/4,x=w-(w-tw)*i/4;g.beginPath();g.moveTo(-x,y);g.lineTo(x,y);g.stroke()}
+ /* Fahrfläche */
+ const iw=w*.86,itw=tw*.86;g.fillStyle=sup?CU:'#f3f6f7';g.beginPath();g.moveTo(-iw,-.06);g.lineTo(iw,-.06);g.lineTo(itw,-h+.04);g.lineTo(-itw,-h+.04);g.closePath();g.fill();
+ /* Pfeile in Fahrtrichtung */
+ g.strokeStyle=sup?'#fff':'#4a5054';g.lineWidth=.11;g.lineJoin='round';g.lineCap='round';
+ for(let i=0;i<2;i++){const y=-.32-i*.42,s=.42-i*.06;g.beginPath();g.moveTo(-s,y+.16);g.lineTo(0,y-.1);g.lineTo(s,y+.16);g.stroke()}
+ /* Kante oben */
+ g.fillStyle=sup?'#fff':CU;g.fillRect(-tw*.98,-h-.06,tw*1.96,.1);
+ /* Markierungsfahnen */
+ for(const sd of[-1,1]){const px=sd*(w+.18);g.fillStyle='#2a2d2f';g.fillRect(px-.035,-1.95,.07,1.95);
+  g.fillStyle=sup?CU:'#e8ecee';g.beginPath();g.moveTo(px,-1.95);g.lineTo(px-sd*.55,-1.78);g.lineTo(px,-1.6);g.closePath();g.fill();
+  g.strokeStyle=sup?'#fff':'#2a2d2f';g.lineWidth=.03;g.stroke()}
+ if(sup){const m=g.getTransform();g.save();g.setTransform(1,0,0,1,0,0);const px=m.a;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.font='300 '+Math.round(.26*px)+'px RCL,"Roboto Condensed",sans-serif';g.fillText('SUPER',m.e,m.f-(h+.3)*px);g.restore()}}
+let S_RAMP=mk(3.8,2.1,g=>rampDraw(g,false),110),S_SRAMP=mk(3.8,2.1,g=>rampDraw(g,true),110);
 function flag(g,col,dir){g.fillStyle='rgba(30,45,55,.18)';el(g,0,-.02,.18,.05);g.fillStyle='#3a3f42';g.fillRect(-.03,-1.7,.06,1.7);g.fillStyle=col;g.beginPath();g.moveTo(0,-1.7);g.quadraticCurveTo(dir*.35,-1.62,dir*.62,-1.52);g.quadraticCurveTo(dir*.3,-1.45,0,-1.32);g.closePath();g.fill()}
 const S_FL={cuL:mk(1.4,1.8,g=>flag(g,CU,1)),cuR:mk(1.4,1.8,g=>flag(g,CU,-1)),grL:mk(1.4,1.8,g=>flag(g,'#8d9396',1)),grR:mk(1.4,1.8,g=>flag(g,'#8d9396',-1))};
 const S_CABIN=mk(4.6,4,g=>{g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,2.4,.3);
@@ -360,9 +377,9 @@ const curves=[];let cgen={i:0,left:0,c:0,target:0};
 function curveAt(i){if(i<0)return 0;while(curves.length<=i){if(cgen.left<=0){const straight=Math.random()<.4;cgen.target=straight?0:rnd(-.022,.022);cgen.left=Math.round(rnd(25,70))}cgen.c+=(cgen.target-cgen.c)*.06;cgen.left--;curves.push(curves.length<40?0:cgen.c)}return curves[i]}
 
 /* ---------- game state ---------- */
-const keys={l:0,r:0},tch={l:0,r:0};
+const keys={l:0,r:0},tch={l:0,r:0};let ctrl='btn',tiltDir=0,tiltOK=false;try{if(localStorage.getItem('kpc-advent-ctrl')==='tilt')ctrl='tilt'}catch(e){}
 let S,last=0,overShown=false,paused=false;
-function newState(){return{px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
+function newState(){return{px:0,pvx:0,v:12,t:0,pz:0,pts:0,pots:0,air:0,airS:0,airE:0,sup:false,hop:false,hopCd:0,trick:0,tricked:false,tricks:0,streak:0,best:0,objs:[],fx:[],next:45,slal:0,slRow:0,gdir:1,lastSl:0,over:false,crashT:0,running:false,heading:0,crashX:0}}
 function free(x,z,r){return !S.objs.some(o=>Math.abs(o.z-z)<6&&Math.abs(o.x-x)<r+(o.w||o.r||.6)+.6)}
 function add(o){S.objs.push(o)}
 function spawnRow(z){
@@ -386,14 +403,14 @@ function step(dt){
  s.fx.forEach(f=>f.t+=dt);s.fx=s.fx.filter(f=>f.t<1.2);
  if(s.over){s.crashT+=dt;if(s.crashT>1.2&&!overShown)showOver();return}
  s.t+=dt;s.v=Math.min(36,12+s.t*.24);
- const dir=((keys.r||tch.r)?1:0)-((keys.l||tch.l)?1:0),inAir=s.air>0;
+ const kd=((keys.r||tch.r)?1:0)-((keys.l||tch.l)?1:0),dir=kd||(ctrl==='tilt'&&tiltOK?tiltDir:0),inAir=s.air>0;if(s.hopCd>0)s.hopCd-=dt;
  const lat=6+s.v*.17;
  s.pvx+=(dir*lat*(inAir?.5:1)-s.pvx)*Math.min(1,dt*(inAir?3:10));
  const seg=Math.floor(s.pz/SEG),kap=curveAt(seg)/(SEG*SEG);
  s.px+=s.pvx*dt-kap*s.v*s.v*dt*.5;
  s.px=Math.max(-RW+.55,Math.min(RW-.55,s.px));
  const dd=s.v*dt;s.pz+=dd;s.pts+=dd;s.heading+=kap*dd;
- if(inAir){if(s.pz>=s.airE){s.air=0;sfx('land')}else s.air=Math.max(.001,(s.pz-s.airS)/(s.airE-s.airS))}
+ if(inAir){if(s.pz>=s.airE){s.air=0;if(s.hop){s.hop=false;s.hopCd=.35}sfx('land')}else s.air=Math.max(.001,(s.pz-s.airS)/(s.airE-s.airS))}
  if(s.trick>0&&s.trick<1)s.trick=Math.min(1,s.trick+dt*1.6);
  fill();
  const pz=s.pz,pz0=pz-dd;
@@ -401,8 +418,8 @@ function step(dt){
   if(o.z<pz-8){o.dead=1;continue}
   const dx=o.x-s.px,cross=o.z<=pz&&o.z>pz0;
   if(o.k==='p'){if(!o.got&&o.z>pz0-.9&&o.z<pz+.9&&Math.abs(dx)<.85){o.got=1;s.pots++;s.pts+=250;fx('+250');sfx('pot')}}
-  else if(o.k==='t'||o.k==='s'){if(!s.air&&o.z>pz0-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
-  else if(o.k==='j'||o.k==='S'){if(!o.used&&!s.air&&cross&&Math.abs(dx)<o.w){o.used=1;s.sup=o.k==='S';s.airS=pz;s.airE=pz+(s.sup?40:24);s.air=.001;s.trick=0;s.tricked=false;sfx('jump')}}
+  else if(o.k==='t'||o.k==='s'){if((!s.air||(s.hop&&o.k==='t'))&&o.z>pz0-.5&&o.z<pz+.5&&Math.abs(dx)<o.r+.42){s.crashX=o.x;crash();return}}
+  else if(o.k==='j'||o.k==='S'){if(!o.used&&!s.air&&cross&&Math.abs(dx)<o.w){o.used=1;s.sup=o.k==='S';s.hop=false;s.airS=pz;s.airE=pz+(s.sup?40:24);s.air=.001;s.trick=0;s.tricked=false;sfx('jump')}}
   else if(o.k==='g'){if(!o.done&&cross){o.done=1;if(o.n===1)s.streak=0;
    if(Math.abs(dx)<o.w){s.streak=Math.min(12,s.streak+1);const b=s.streak*100;s.pts+=b;s.best=Math.max(s.best,s.streak);o.ok=1;fx('Tor '+s.streak+'  +'+b);sfx('gate')}
    else{if(s.streak)fx('Tor verpasst');s.streak=0;sfx('miss')}}}
@@ -410,7 +427,7 @@ function step(dt){
  s.objs=s.objs.filter(o=>!o.dead);
 }
 function crash(){S.over=true;S.crashT=0;sfx('crash')}
-function trick(){const s=S;if(!s||!s.running||s.over||paused)return;if(s.air&&s.sup&&!s.tricked){s.tricked=true;s.tricks++;s.trick=.001;s.pts+=1000;fx('Super-Trick  +1.000');sfx('trick')}}
+function trick(){const s=S;if(!s||!s.running||s.over||paused)return;if(s.air&&s.sup&&!s.tricked){s.tricked=true;s.tricks++;s.trick=.001;s.pts+=1000;fx('Super-Trick  +1.000');sfx('trick')}else if(!s.air&&s.hopCd<=0){s.hop=true;s.sup=false;s.airS=s.pz;s.airE=s.pz+Math.max(7,s.v*.42);s.air=.001;sfx('hop')}}
 
 /* ---------- rendering ---------- */
 const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(.6,2.6),s:rnd(.4,1)}));
@@ -479,7 +496,7 @@ function draw(time){
 }
 function drawPlayer(proj,camZ,i0,tt){
  const s=S,u=pxm,[x0,y0]=proj(centerAt(DZP,camZ,i0)+s.px,DZP);
- const h=s.air?Math.sin(Math.PI*s.air)*(s.sup?2.4:1.4)*u:0;
+ const h=s.air?Math.sin(Math.PI*s.air)*(s.sup?2.4:s.hop?.75:1.4)*u:0;
  /* shadow */
  cx.fillStyle='rgba(30,45,55,.22)';cx.beginPath();cx.ellipse(x0,y0,u*.75*(1-h/(u*5)),u*.16,0,0,7);cx.fill();
  cx.save();cx.translate(x0,y0-h);
@@ -595,10 +612,24 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
  else if((e.key==='p'||e.key==='Escape')&&S.running&&!S.over)setPause(!paused)});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0});
 addEventListener('blur',()=>{keys.l=keys.r=tch.l=tch.r=0});
-cv.addEventListener('pointerdown',e=>{if(!S.running||S.over||paused)return;e.preventDefault();if(S.air&&S.sup&&!S.tricked){trick();return}const r=cv.getBoundingClientRect();if(e.clientX-r.left<r.width/2)tch.l=1;else tch.r=1});
+cv.addEventListener('pointerdown',e=>{if(!S.running||S.over||paused)return;e.preventDefault();trick()});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{tch.l=tch.r=0}));
 function hold(id,k){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(startVisible())start();tch[k]=1});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>tch[k]=0));b.addEventListener('contextmenu',e=>e.preventDefault())}
-hold('bL','l');hold('bR','r');$('bT').addEventListener('pointerdown',e=>{e.preventDefault();trick()});
+hold('bL','l');hold('bR','r');
+/* Neigungssteuerung */
+function onTilt(e){if(e.gamma==null)return;tiltOK=true;const a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+ let v=a===90?e.beta:(a===-90||a===270)?-e.beta:a===180?-e.gamma:e.gamma;v=Math.max(-45,Math.min(45,v||0));
+ const dz=2.5;tiltDir=Math.abs(v)<dz?0:Math.max(-1,Math.min(1,(v-Math.sign(v)*dz)/16))}
+let tiltOn=false;function enableTilt(){if(tiltOn)return Promise.resolve(true);
+ const go=()=>{addEventListener('deviceorientation',onTilt);tiltOn=true;return true};
+ try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')return DeviceOrientationEvent.requestPermission().then(r=>r==='granted'?go():false).catch(()=>false)}catch(e){}
+ return Promise.resolve(window.DeviceOrientationEvent?go():false)}
+function setCtrl(m){ctrl=m;try{localStorage.setItem('kpc-advent-ctrl',m)}catch(e){}
+ document.querySelectorAll('.cm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('bL').classList.toggle('hide',m==='tilt');$('bR').classList.toggle('hide',m==='tilt');
+ if(m==='tilt')enableTilt().then(ok=>{if(!ok){$('cmMsg').textContent='Neigen wird von diesem Gerät nicht unterstützt – Tasten aktiv.';setCtrl('btn')}else $('cmMsg').textContent='Handy nach links oder rechts neigen zum Lenken.'});else $('cmMsg').textContent='Mit den Tasten unten lenken.'}
+document.querySelectorAll('.cm button').forEach(b=>b.addEventListener('click',()=>setCtrl(b.dataset.m)));
+setCtrl(ctrl==='tilt'&&!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')?'tilt':'btn');
 
 /* ---------- sound: kleines Arrangement (Jingle Bells, gemeinfrei) ---------- */
 let AC=null,on=true,master=null,musBus=null,sfxBus=null,rev=null,noiseBuf=null,mBus=null,mTimer=0,loopN=0;
@@ -623,6 +654,7 @@ function sfx(k){if(!on||!AC)return;const t=AC.currentTime,d=sfxBus;
  else if(k==='gate'){bell(d,1046.5,t,.3,.11);bell(d,1568,t+.06,.4,.1)}
  else if(k==='miss'){osc(d,'triangle',392,t,.25,.09,.01,262)}
  else if(k==='jump'){osc(d,'sine',330,t,.32,.1,.01,880);jingle(d,t,.25)}
+ else if(k==='hop'){osc(d,'sine',420,t,.18,.08,.01,700)}
  else if(k==='land'){osc(d,'sine',140,t,.15,.12,.005,80)}
  else if(k==='trick'){[1046.5,1318.5,1568,2093].forEach((f,i)=>bell(d,f,t+i*.07,.5,.09));for(let i=0;i<6;i++)jingle(d,t+i*.05,.3)}
  else if(k==='crash'){const s=AC.createBufferSource();s.buffer=noiseBuf;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(1800,t);lp.frequency.exponentialRampToValueAtTime(200,t+.45);const g=AC.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);s.connect(lp).connect(g).connect(d);s.start(t);s.stop(t+.5);osc(d,'sine',180,t,.4,.15,.005,60)}}
@@ -648,7 +680,7 @@ sndIcon();
 $('dsl').addEventListener('click',()=>{$('dsd').open=true});if(location.hash==='#datenschutz')$('dsd').open=true;
 S=newState();fill();render();
 const ro=new ResizeObserver(()=>layout());ro.observe(cv);layout();
-document.fonts&&document.fonts.load('300 20px RCL');
+document.fonts&&document.fonts.load('300 20px RCL').then(()=>{S_POT=mk(1.1,.95,potDraw,150);S_SRAMP=mk(3.8,2.1,g=>rampDraw(g,true),110)}).catch(()=>{});
 requestAnimationFrame(loop);
 }
 </script>
