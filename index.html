@@ -66,7 +66,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 @media (hover:none),(pointer:coarse){.mb{display:block}}
 .big{font-size:60px;line-height:1;color:#fff;margin:4px 0 8px}
 .saved{margin:0 0 14px;color:#d6d9db}.saved p{margin:0 0 4px}.saved p:first-child{color:#fff;font-size:18px}
-.stats{display:flex;justify-content:center;gap:18px;color:var(--sub);font-size:15px;margin-bottom:16px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}.tiles div{background:#ffffff12;border:1px solid #ffffff22;border-radius:8px;padding:8px 4px;color:var(--sub);font-size:13px;text-shadow:none}.tiles svg{width:34px;height:26px;display:block;margin:0 auto 2px}.tiles b{display:block;font-weight:300;color:#fff;font-size:22px}
+@media(max-width:480px){.tiles{gap:4px;margin-bottom:10px}.tiles div{padding:4px 2px;font-size:11px}.tiles svg{width:24px;height:18px}.tiles b{font-size:17px}}
+.card.wide{max-width:460px}
 .stats b{display:block;font-weight:300;color:#fff;font-size:22px}
 form{display:flex;gap:8px;margin-bottom:12px}
 input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;border:1px solid var(--gr);border-radius:3px}
@@ -103,10 +105,10 @@ input{flex:1;min-height:44px;font-size:16px;padding:0 12px;background:#0f1011;bo
    <button class="btn" id="go2">Los geht’s!</button>
   </div></div>
   <div class="ov hide" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="resume">Weiterfahren</button></div></div>
-  <div class="ov hide" id="ovOver"><div class="card">
-   <h2>Fahrt beendet</h2>
+  <div class="ov hide" id="ovOver"><div class="card wide">
+   <h2 id="oTitle">Fahrt beendet</h2>
    <div class="big" id="oScore">0</div>
-   <div class="stats"><span><b id="oM">0</b>Meter</span><span><b id="oPots">0</b>Töpfe</span><span><b id="oGate">0</b>beste Serie</span><span><b id="oTrick">0</b>Tricks</span></div>
+   <div class="tiles"><div><svg viewBox="0 0 40 32"><rect x="10" y="12" width="20" height="14" rx="3" fill="#895612"/><rect x="8" y="10" width="24" height="3" fill="#a8701f"/><rect x="4" y="14" width="5" height="3" fill="#5e3a0b"/><rect x="31" y="14" width="5" height="3" fill="#5e3a0b"/></svg><b id="oPots">0</b>Töpfe</div><div><svg viewBox="0 0 40 32"><path d="M6 22h28M9 22l3 5M31 22l-3 5" stroke="#b07a35" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="8" y="15" width="24" height="5" rx="1.5" fill="#895612"/></svg><b id="oM">0</b>Meter</div><div><svg viewBox="0 0 40 32"><path d="M8 28V4M32 28V4" stroke="#9aa0a3" stroke-width="2"/><path d="M8 4l10 4-10 4zM32 4l-10 4 10 4z" fill="#895612"/></svg><b id="oGate">0</b>Slalom-Serie</div><div><svg viewBox="0 0 40 32"><path d="M20 4l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#b07a35"/></svg><b id="oTrick">0</b>Tricks</div></div>
    <div id="saved" class="saved" aria-live="polite">Bestenliste wird aktualisiert …</div><button class="btn o hide" id="retry" style="margin:0 0 12px">Erneut speichern</button><br>
    <button class="btn o" id="again">Nochmal fahren</button>
   </div></div>
@@ -346,6 +348,28 @@ const S_CABIN=mk(4.6,4,g=>{g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,2.4,.3);
  const gr=g.createRadialGradient(.7,-1.1,0,.7,-1.1,1);gr.addColorStop(0,'rgba(255,200,120,.5)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;el(g,.7,-1.1,1,1);
  g.fillStyle='#ffd08a';g.fillRect(.4,-1.4,.6,.6);g.fillStyle='#55330f';g.fillRect(.68,-1.4,.04,.6);g.fillRect(.4,-1.12,.6,.04);
  g.fillStyle='#3d2a19';g.fillRect(-1.2,-1.4,.6,1.4);g.fillStyle='#fff';g.fillRect(-1.85,-.12,3.7,.12)});
+
+function foxDraw(g){g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,.6,.08);
+ g.fillStyle='#b8642a';g.beginPath();g.moveTo(-.5,-.42);g.quadraticCurveTo(-.95,-.5,-.85,-.2);g.quadraticCurveTo(-.7,-.28,-.48,-.3);g.closePath();g.fill();
+ g.fillStyle='#fff';g.beginPath();g.moveTo(-.85,-.2);g.quadraticCurveTo(-.95,-.32,-.88,-.38);g.quadraticCurveTo(-.78,-.26,-.75,-.24);g.closePath();g.fill();
+ g.fillStyle='#c8742a';el(g,-.08,-.42,.42,.17);
+ g.fillStyle='#3a2a1e';for(const x of[-.3,-.18,.1,.22])g.fillRect(x,-.3,.05,.3);
+ g.fillStyle='#c8742a';g.beginPath();g.moveTo(.25,-.5);g.lineTo(.55,-.62);g.lineTo(.62,-.48);g.lineTo(.42,-.38);g.closePath();g.fill();
+ g.beginPath();g.moveTo(.32,-.55);g.lineTo(.36,-.75);g.lineTo(.44,-.58);g.fill();g.beginPath();g.moveTo(.44,-.58);g.lineTo(.5,-.74);g.lineTo(.54,-.6);g.fill();
+ g.fillStyle='#fff';el(g,.48,-.45,.08,.05);g.fillStyle='#1d1d1d';el(g,.62,-.5,.025,.025);el(g,.45,-.56,.018,.018)}
+function deerDraw(g){g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,.75,.1);
+ g.fillStyle='#7a5230';el(g,-.05,-.9,.55,.22);
+ g.fillStyle='#5e3d22';for(const x of[-.45,-.32,.2,.33])g.fillRect(x,-.75,.06,.75);
+ g.fillStyle='#7a5230';g.beginPath();g.moveTo(.3,-.95);g.lineTo(.48,-1.35);g.lineTo(.62,-1.3);g.lineTo(.5,-.85);g.closePath();g.fill();
+ el(g,.6,-1.38,.16,.1);g.fillStyle='#3a2a1e';el(g,.74,-1.36,.03,.03);
+ g.strokeStyle='#d9c3a0';g.lineWidth=.04;g.beginPath();g.moveTo(.52,-1.45);g.lineTo(.45,-1.7);g.lineTo(.36,-1.78);g.moveTo(.45,-1.7);g.lineTo(.52,-1.82);g.moveTo(.6,-1.45);g.lineTo(.64,-1.72);g.lineTo(.72,-1.8);g.stroke();
+ g.fillStyle='#f4efe6';el(g,-.58,-.95,.07,.09);el(g,-.02,-.78,.32,.06)}
+function rabbitDraw(g){g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,.25,.05);
+ g.fillStyle='#d9dcde';el(g,0,-.16,.2,.14);el(g,.15,-.3,.1,.09);
+ g.beginPath();g.ellipse(.12,-.48,.03,.11,-.15,0,7);g.ellipse(.19,-.47,.03,.11,.15,0,7);g.fill();
+ g.fillStyle='#fff';el(g,-.2,-.16,.05,.05);g.fillStyle='#333';el(g,.2,-.32,.015,.015)}
+function flip(d){return g=>{g.scale(-1,1);d(g)}}
+const S_FOX=[mk(2,1,foxDraw,90),mk(2,1,flip(foxDraw),90)],S_DEER=[mk(1.8,2,deerDraw,80),mk(1.8,2,flip(deerDraw),80)],S_RAB=[mk(.7,.7,rabbitDraw,120),mk(.7,.7,flip(rabbitDraw),120)];
 const S_SNOWMAN=mk(1.4,2,g=>{g.fillStyle='rgba(30,45,55,.15)';el(g,0,-.02,.6,.12);g.fillStyle='#f6f8f9';el(g,0,-.42,.48,.42);el(g,0,-1.08,.34,.32);el(g,0,-1.55,.24,.23);
  g.fillStyle='#e1e7ea';el(g,.15,-.38,.3,.34);g.fillStyle=CU;g.fillRect(-.3,-1.36,.6,.1);g.fillRect(.12,-1.36,.1,.4);
  g.fillStyle='#2a2d2f';g.fillRect(-.22,-1.92,.44,.2);g.fillRect(-.3,-1.74,.6,.05);el(g,-.08,-1.6,.03,.03);el(g,.08,-1.6,.03,.03);
@@ -449,6 +473,7 @@ function trick(){const s=S;if(!s||!s.running||s.over||paused)return;s.tapT=s.t;i
 
 /* ---------- rendering ---------- */
 const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(.6,2.6),s:rnd(.4,1)}));
+const bigFlakes=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:rnd(5,10),s:rnd(1.4,2.2),p:Math.random()*6}));
 const spray=[];
 let centers=new Float32Array(0);
 function trackCenters(camZ){const n=Math.ceil(ZFAR/SEG)+2;if(centers.length<n)centers=new Float32Array(n);
@@ -485,22 +510,26 @@ function draw(time){
  const hz=cx.createLinearGradient(0,HY-2,0,HY+H*.06);hz.addColorStop(0,'rgba(201,211,216,.9)');hz.addColorStop(1,'rgba(233,238,240,0)');cx.fillStyle=hz;cx.fillRect(0,HY-2,W,H*.06+2);
  /* sprites */
  const L=[];
- const sprite=(sp,x,dz,scale)=>L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+x,dz);const pw=sp.w*sc*(scale||1),ph=sp.h*sc*(scale||1);if(pw<1)return;cx.globalAlpha=Math.min(1,(ZFAR-dz)/70);cx.drawImage(sp.img,sx-pw/2,sy-ph,pw,ph);cx.globalAlpha=1}]);
+ const sprite=(sp,x,dz,scale,lift)=>L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+x,dz);const pw=sp.w*sc*(scale||1),ph=sp.h*sc*(scale||1);if(pw<1)return;cx.globalAlpha=Math.min(1,(ZFAR-dz)/70);cx.drawImage(sp.img,sx-pw/2,sy-ph-(lift||0)*sc,pw,ph);cx.globalAlpha=1}]);
  for(let k=1;k<n;k++){const i=i0+k,dz=i*SEG-camZ;if(dz<dzMin*.8)continue;
   for(const side of[-1,1]){for(let j=0;j<2;j++){const h=hash(i*7.13+side*3.7+j*11.1);if(h<.38)continue;
    const typ=hash(i*3.3+side+j*5.5),off=RW+2.6+hash(i*1.9+side*j+4.4)*(j?34:9);
    let sp=S_TREE,sc=.8+hash(i+side*9+j)*.5;
-   if(typ<.05&&off>RW+8){sp=S_CABIN;sc=1}else if(typ<.09&&off<RW+7){sp=S_SNOWMAN;sc=1}else if(typ<.16)sp=S_LIT;else if(typ<.45)sp=S_TREE2;
-   sprite(sp,side*off,dz+hash(i+j*2.2)*SEG,sc)}}}
+   let lift=0;const fdir=hash(i*5.1+j)<.5?0:1;
+   if(typ<.05&&off>RW+8){sp=S_CABIN;sc=1}else if(typ<.09&&off<RW+7){sp=S_SNOWMAN;sc=1}
+   else if(typ<.105&&off<RW+16){sp=S_FOX[fdir];sc=1}else if(typ<.12&&off<RW+20){sp=S_DEER[fdir];sc=1}else if(typ<.14&&off<RW+12){sp=S_RAB[fdir];sc=1;lift=Math.max(0,Math.sin(tt*6+i))*.35}
+   else if(typ<.2)sp=S_LIT;else if(typ<.45)sp=S_TREE2;
+   sprite(sp,side*off,dz+hash(i+j*2.2)*SEG,sc,lift)}}}
  for(const o of s.objs){const dz=o.z-camZ;if(dz<dzMin*.8||dz>ZFAR)continue;
   if(o.k==='t')sprite(S_TREE,o.x,dz,.72);else if(o.k==='s')sprite(S_STONE,o.x,dz,1);
   else if(o.k==='G'&&!o.got){L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+o.x,dz);const b=Math.sin(tt*4)*.1*sc,pw=S_GOLD.w*sc*1.25,ph=S_GOLD.h*sc*1.25;
     const gr=cx.createRadialGradient(sx,sy-ph*.6,0,sx,sy-ph*.6,pw*1.1);gr.addColorStop(0,'rgba(255,215,120,.55)');gr.addColorStop(1,'rgba(255,215,120,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(sx,sy-ph*.6,pw*1.1,0,7);cx.fill();
     cx.drawImage(S_GOLD.img,sx-pw/2,sy-ph-sc*.2+b,pw,ph);cx.fillStyle='rgba(255,245,215,'+((Math.sin(tt*7)+1)/2)+')';for(let k=0;k<3;k++){const a=tt*2+k*2.1;cx.beginPath();cx.arc(sx+Math.cos(a)*pw*.55,sy-ph*.7+Math.sin(a)*ph*.4+b,sc*.07,0,7);cx.fill()}}])}
-  else if(o.k==='p'&&!o.got){L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+o.x,dz);const b=Math.sin(tt*5+o.z)*.08*sc;const pw=S_POT.w*sc,ph=S_POT.h*sc;cx.drawImage(S_POT.img,sx-pw/2,sy-ph-sc*.15+b,pw,ph);
+  else if(o.k==='p'&&!o.got){L.push([dz,()=>{const[sx,sy,sc]=proj(centerAt(dz,camZ,i0)+o.x,dz);const b=Math.sin(tt*5+o.z)*.08*sc;const pw=S_POT.w*sc,ph=S_POT.h*sc;
+    {const r=Math.max(6,pw*.95),cy=sy-ph*.55+b,pu=.32+.12*Math.sin(tt*4+o.z);const gr=cx.createRadialGradient(sx,cy,0,sx,cy,r);gr.addColorStop(0,'rgba(255,225,170,'+pu+')');gr.addColorStop(1,'rgba(255,225,170,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(sx,cy,r,0,7);cx.fill()}cx.drawImage(S_POT.img,sx-pw/2,sy-ph-sc*.15+b,pw,ph);
     const a=(Math.sin(tt*6+o.z)+1)/2;cx.fillStyle='rgba(255,240,210,'+a+')';const r=sc*.12;cx.beginPath();cx.arc(sx+sc*.35,sy-ph-sc*.1+b,r,0,7);cx.fill()}])}
   else if(o.k==='j'||o.k==='S')sprite(o.k==='S'?S_SRAMP:S_RAMP,o.x,dz,1);
-  else if(o.k==='g'){const ok=o.done&&!o.ok;const c=ok?'gr':(o.n%2?'cu':'gr');sprite(S_FL[c+'L'],o.x-o.w-.1,dz,1);sprite(S_FL[c+'R'],o.x+o.w+.1,dz,1)}}
+  else if(o.k==='g'){const ok=o.done&&!o.ok;const c=ok?'gr':(o.n%2?'cu':'gr');sprite(S_FL[c+'L'],o.x-o.w-.1,dz,1.6);sprite(S_FL[c+'R'],o.x+o.w+.1,dz,1.6)}}
  L.push([DZP+.01,()=>drawPlayer(proj,camZ,i0,tt)]);
  L.sort((a,b)=>b[0]-a[0]);for(const[,f]of L)f();
  /* snow spray */
@@ -508,7 +537,8 @@ function draw(time){
  /* foreground */
  if(L_FG)cx.drawImage(L_FG,0,0,W,H);
  /* snowfall */
- cx.fillStyle='#fff';for(const f of flakes){cx.globalAlpha=.85;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r*(H/600+.4),0,7);cx.fill()}cx.globalAlpha=1;
+ cx.fillStyle='#fff';for(const f of flakes){cx.globalAlpha=.85;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r*(H/600+.4),0,7);cx.fill()}
+ for(const f of bigFlakes){const r=f.r*(H/600+.3),x=f.x*W,y=f.y*H;const gr=cx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');cx.globalAlpha=1;cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}cx.fillStyle='#fff';cx.globalAlpha=1;
  /* floating texts */
  cx.textAlign='center';cx.font='300 '+Math.round(Math.max(20,H*.05))+'px RCL,sans-serif';cx.lineJoin='round';cx.lineWidth=5;
  const[psx]=proj(cP+s.px,DZP);
@@ -545,10 +575,12 @@ function drawPlayer(proj,camZ,i0,tt){
  cx.fillStyle=CU2;cx.beginPath();cx.moveTo(-.22,-1.32);cx.quadraticCurveTo(-.2,-1.62,.02,-1.66);cx.quadraticCurveTo(.28,-1.64,.34,-1.5+wv*.5);cx.quadraticCurveTo(.2,-1.5,.22,-1.32);cx.closePath();cx.fill();
  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(0,-1.32,.26,.07,0,0,7);cx.fill();cx.beginPath();cx.arc(.36,-1.48+wv*.5,.08,0,7);cx.fill();
  cx.restore();
+ if(s.over&&s.crashT>.25){const bw=u*1.6,bh=u*.62,bx=x0+u*.4,by=y0-u*2.9;cx.fillStyle='#fff';cx.beginPath();cx.roundRect?cx.roundRect(bx,by,bw,bh,bh/2):cx.rect(bx,by,bw,bh);cx.fill();cx.beginPath();cx.moveTo(bx+bw*.18,by+bh);cx.lineTo(bx+bw*.08,by+bh+u*.3);cx.lineTo(bx+bw*.38,by+bh);cx.fill();cx.fillStyle=CU;cx.font='300 '+Math.round(bh*.6)+'px RCL,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('Hoppla!',bx+bw/2,by+bh/2+1);cx.textBaseline='alphabetic'}
  if(s.over){cx.fillStyle=CU;for(let i=0;i<5;i++){const a=tt*3+i*1.256;cx.beginPath();cx.arc(x0+Math.cos(a)*u*.7,y0-u*1.9+Math.sin(a)*u*.15,u*.06,0,7);cx.fill()}}
 }
 function particles(dt){
  const v=S.running&&!S.over&&!paused?S.v:0;
+ for(const f of bigFlakes){f.y+=(f.s*.09+v*.007*f.s)*dt;f.x+=((f.x-.5)*v*.012+Math.sin((f.p+=dt))*.02)*dt;if(f.y>1.05||f.x<-.05||f.x>1.05){f.y=-.05;f.x=Math.random()}}
  for(const f of flakes){f.y+=(f.s*.06+v*.004*f.s)*dt;f.x+=((f.x-.5)*v*.006+Math.sin(f.y*9)*.01)*dt;if(f.y>1.02||f.x<-.02||f.x>1.02){f.y=-.02;f.x=Math.random()}}
  if(v&&!S.air){const camZ=S.pz-DZP,i0=trackCenters(camZ);const x0=W/2+(centerAt(DZP,camZ,i0)+S.px-(centerAt(DZP,camZ,i0)+S.px*.6))*pxm;
   for(let i=0;i<2;i++){const sd=Math.random()<.5?-1:1;spray.push({x:x0+sd*pxm*.42,y:PYs-pxm*.05,vx:sd*rnd(10,60)-S.pvx*4,vy:-rnd(10,50),r:rnd(1,2.6)*pxm/50,t:0,l:rnd(.25,.5)})}}
@@ -566,7 +598,7 @@ function loop(ts){const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
 
 /* ---------- flow ---------- */
 function start(){ensureAC();updGold();S=newState();fill();S.running=true;overShown=false;paused=false;['ovStart','ovOver','ovPause'].forEach(i=>$(i).classList.add('hide'));music(true);try{cv.focus({preventScroll:true})}catch(e){}}
-function showOver(){overShown=true;music(false);const s=S;$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
+function showOver(){overShown=true;music(false);const s=S;$('oTitle').textContent=s.pts>=20000?'Wahnsinnsfahrt!':s.pts>=8000?'Starke Fahrt!':s.pts>=2000?'Gut gefahren!':'Fahrt beendet';$('oScore').textContent=nf.format(Math.floor(s.pts));$('oM').textContent=nf.format(Math.floor(s.pz));$('oPots').textContent=s.pots;$('oGate').textContent=s.best;$('oTrick').textContent=s.tricks;
  $('ovOver').classList.remove('hide');autoSave({s:Math.floor(s.pts),m:Math.floor(s.pz),p:s.pots,g:s.best,k:s.tricks})}
 function setPause(p){if(!S.running||S.over)return;paused=p;$('ovPause').classList.toggle('hide',!p);music(!p)}
 $('go2').onclick=start;$('again').onclick=start;$('resume').onclick=()=>setPause(false);$('pz').onclick=()=>setPause(!paused);
